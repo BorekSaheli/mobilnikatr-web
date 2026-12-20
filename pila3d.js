@@ -12,15 +12,15 @@ const host = document.getElementById('pila3d');
 
 export const DEFAULTS = {     // the owner's chosen settings (fixed, same in every browser)
   pohled: 31,      // camera elevation above the blade, degrees (rotation about the horizontal axis)
-  stocit: 11,      // turn the blade toward/away (about the vertical axis), degrees
+  stocit: 7,       // turn the blade toward/away (about the vertical axis), degrees
   naklon: 6.5,     // roll of the blade, degrees
   zuby: 10.5,      // how many teeth fit across a wide screen (zoom)
   objektiv: 25,    // camera field of view (perspective strength), degrees
   sranek: 11,      // set angle, degrees
   spicka: 0.39,    // hardened steel tip, fraction of tooth height
   vyska: 29,       // canvas height, vw
-  posun: 0,        // blade height on the page, vw (+ up, - down)
-  text: 4,         // headline block moved down, vw
+  posun: -3.5,       // blade height on the page, vw (+ up, - down)
+  text: 10,        // headline block moved down, vw
   napis: 1,        // text etched on the blade (index into NAPISY; 0 = Wood-Mizer)
 };
 const KEY = 'mobilnikatr-pila3d-v3';

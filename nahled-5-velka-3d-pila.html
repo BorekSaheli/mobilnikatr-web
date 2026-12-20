@@ -142,10 +142,11 @@
 <script>
   // background theme of the sections: ?tema=… or the last choice (before first paint)
   (function () {
-    var t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('mobilnikatr-tema') || 'svetly';
+    var t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('mobilnikatr-tema') || 'vlastni';
     document.documentElement.dataset.tema = t;
-    document.documentElement.dataset.menu = new URLSearchParams(location.search).get('menu') || localStorage.getItem('mobilnikatr-menu') || 'cerne';
+    document.documentElement.dataset.menu = new URLSearchParams(location.search).get('menu') || localStorage.getItem('mobilnikatr-menu') || 'svetla';
     document.documentElement.dataset.galerie = localStorage.getItem('mobilnikatr-galerie') || 'karusel';
+    if (localStorage.getItem('mobilnikatr-lista-vlastni') !== '0') document.documentElement.dataset.listaVlastni = '';
   })();
 </script>
 </head>
@@ -191,13 +192,13 @@
       box.addEventListener('click', ozivit);
       // position and size from the panel (desktop)
       window.polohaZajice = function (p) {
-        p = p || JSON.parse(localStorage.getItem('mobilnikatr-zajic-poloha') || 'null');
+        p = p || JSON.parse(localStorage.getItem('mobilnikatr-zajic-poloha') || '{"velikost":11.5,"dole":-0.8,"vpravo":6}');
         if (!p || innerWidth <= 900) { box.style.width = box.style.right = box.style.bottom = ''; return; }
         box.style.width = p.velikost + 'vw'; box.style.right = p.vpravo + 'vw'; box.style.bottom = p.dole + 'vw';
       };
       addEventListener('resize', function () { window.polohaZajice(); });
       var q = new URLSearchParams(location.search).get('zajic');
-      window.nactiZajice(q || localStorage.getItem('mobilnikatr-zajic') || '1');
+      window.nactiZajice(q || localStorage.getItem('mobilnikatr-zajic') || '4');
       window.polohaZajice();
     })();
   </script>
@@ -469,7 +470,7 @@
   #ladeni .pozn { font-size:12px; color:#9aa496; margin:10px 0 0; }
 </style>
 <script type="module">
-  import { CFG, DEFAULTS, NAPISY, update, reset } from './pila3d.js?v=16';
+  import { CFG, DEFAULTS, NAPISY, update, reset } from './pila3d.js?v=17';
   const POLE = [
     ['pohled',   'Úhel pohledu shora',          5,  89, 1,    '°'],
     ['stocit',   'Natočení do strany',         -40, 40, 1,    '°'],
@@ -520,7 +521,7 @@
     const s = t < .55 ? 16 - t * 10 : 11 + (t - .55) * 40;    // a bit of olive colour when dark, warm cream when light
     return hsl2hex(h, s, l);
   };
-  pL.value = +(localStorage.getItem('mobilnikatr-podklad-svetlost') || 78);
+  pL.value = +(localStorage.getItem('mobilnikatr-podklad-svetlost') || 75);
   const popisek = () => document.getElementById('ladeni-p-l-hod').textContent = pL.value + ' %';
   popisek();
   pL.oninput = () => {
@@ -543,7 +544,7 @@
   menuSel.value = document.documentElement.dataset.menu || 'cerne';
   // bar colour sliders: always visible, work with every menu style
   const tmav = document.getElementById('ladeni-tmavost'), tmavHod = document.getElementById('ladeni-tmavost-hod');
-  tmav.value = +(localStorage.getItem('mobilnikatr-lista-tmavost') || 40); tmavHod.textContent = tmav.value + ' %';
+  tmav.value = +(localStorage.getItem('mobilnikatr-lista-tmavost') || 21); tmavHod.textContent = tmav.value + ' %';
   tmav.oninput = () => { tmavHod.textContent = tmav.value + ' %'; window.nastavTmavostListy(+tmav.value, 105, true); };   // olive hue, only darkness
   document.getElementById('ladeni-lista-puvodni').onclick = () => window.puvodniLista();
   menuSel.onchange = () => window.nastavMenu(menuSel.value);
@@ -555,7 +556,7 @@
     vyberBox.querySelectorAll('button').forEach(b => b.classList.toggle('vybrano', +b.dataset.n === n));
   }
   // position and size of the corner picture
-  const POL_DEF = { velikost: 12.5, dole: 0.4, vpravo: 6 };
+  const POL_DEF = { velikost: 11.5, dole: -0.8, vpravo: 6 };
   const pol = Object.assign({}, POL_DEF, JSON.parse(localStorage.getItem('mobilnikatr-zajic-poloha') || '{}'));
   const polBox = document.getElementById('ladeni-zajic-poloha');
   for (const [k, nazev, min, max, step] of [['velikost','Velikost obrázku',5,25,0.5], ['dole','Obrázek nahoru / dolů',-4,25,0.2], ['vpravo','Obrázek doleva / doprava',0,45,0.5]]) {
@@ -632,6 +633,6 @@
     setTimeout(() => e.target.textContent = 'Zkopírovat nastavení', 1800);
   };
 </script>
-<script src="onepage.js?v=12"></script>
+<script src="onepage.js?v=13"></script>
 </body>
 </html>

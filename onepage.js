@@ -20,10 +20,10 @@
   };
   window.puvodniLista = function () {
     delete document.documentElement.dataset.listaVlastni;
-    localStorage.removeItem('mobilnikatr-lista-vlastni');
+    localStorage.setItem('mobilnikatr-lista-vlastni', '0');
   };
-  if (localStorage.getItem('mobilnikatr-lista-vlastni')) document.documentElement.dataset.listaVlastni = '';
-  window.nastavTmavostListy(+(localStorage.getItem('mobilnikatr-lista-tmavost') || 40));
+  if (localStorage.getItem('mobilnikatr-lista-vlastni') !== '0') document.documentElement.dataset.listaVlastni = '';   // owner's bar colour is the default
+  window.nastavTmavostListy(+(localStorage.getItem('mobilnikatr-lista-tmavost') || 21));
   // own background colour: the rest (cards, text, lines) is derived from it
   var VLASTNI = ['--op-bg1','--op-bg2','--op-karta','--op-text','--op-text2','--op-nadpis','--op-cara','--op-pole','--op-dlazdice','--op-odkaz','--op-stin'];
   function hexRgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
@@ -44,10 +44,10 @@
   window.nastavTema = function (t) {
     document.documentElement.dataset.tema = t;
     localStorage.setItem('mobilnikatr-tema', t);
-    if (t === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#2f3d2b');
+    if (t === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#c8cab1');
     else VLASTNI.forEach(function (k) { document.documentElement.style.removeProperty(k); });
   };
-  if (document.documentElement.dataset.tema === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#2f3d2b');
+  if (document.documentElement.dataset.tema === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#c8cab1');
   window.nastavGalerii = function (g) {
     document.documentElement.dataset.galerie = g;
     localStorage.setItem('mobilnikatr-galerie', g);
