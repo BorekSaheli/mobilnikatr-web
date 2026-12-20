@@ -32,8 +32,8 @@ obsah = f'''<!-- OBSAH START -->
   <div class="owrap">
     <a href="#top"><img class="logo-svetle" src="nazev-svetly.svg?v=1" alt="Mobilní katr – Zdeněk Novotný"><img class="logo-tmave" src="nazev-tmavy.svg?v=1" alt="Mobilní katr – Zdeněk Novotný"></a>
     <nav>{menu_html}</nav>
-    <a class="tel" href="tel:+420777683851">📞 777 683 851</a>
-    <div class="jazyky" role="group" aria-label="Volba jazyka"><button type="button" data-j="cs" lang="cs" title="Čeština">CZ</button><button type="button" data-j="vi" lang="vi" title="Tiếng Việt">VI</button></div>
+    <a class="tel" href="tel:+420777683851" aria-label="Zavolat 777 683 851"><span aria-hidden="true">📞</span><span class="tel-cislo"> 777 683 851</span></a>
+    <div class="jazyky" role="group" aria-label="Volba jazyka"><button type="button" data-j="cs" lang="cs" title="Čeština">CZ</button><button type="button" data-j="en" lang="en" title="English">EN</button><button type="button" data-j="ja" lang="ja" title="日本語">JA</button></div>
   </div>
 </div>
 <div class="op">

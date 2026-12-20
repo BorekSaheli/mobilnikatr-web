@@ -331,3 +331,8 @@ html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu .logo-tmave { display
   .op-menu .tel { font-size:12px; padding:6px 7px; }
   .op-menu .jazyky button { padding:5px 6px; font-size:11px; }
 }
+/* narrow phones: the bar's call button shrinks to the handset icon so CZ / EN / JA fits top right */
+@media (max-width:480px) {
+  .op-menu .tel .tel-cislo { display:none; }
+  .op-menu .tel { padding:6px 10px; font-size:15px; line-height:1; }
+}

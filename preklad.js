@@ -1,135 +1,168 @@
-// Language switch (Czech / Vietnamese) for the one-page site.
-// Czech is written in the HTML; Vietnamese texts replace matching text nodes and attributes
-// in the browser. The choice is remembered; ?lang=vi in the address opens the page in Vietnamese.
+// Language switch (Czech / English / Japanese) for the one-page site.
+// Czech is written in the HTML; the other languages replace matching text nodes and attributes
+// in the browser. The choice is remembered; ?lang=en or ?lang=ja in the address opens that language.
 (function () {
-  var VI = {
+  var NBSP = ' ';
+  // each entry: Czech text -> [English, Japanese]
+  var T = {
     // menu and hero
-    '☰ Menu': '☰ Menu', 'Služby': 'Dịch vụ', 'Ceník': 'Bảng giá', 'Technické info': 'Kỹ thuật',
-    'Fotogalerie': 'Hình ảnh', 'Videa': 'Video', 'Poptávka': 'Báo giá', 'Kontakt': 'Liên hệ',
-    'Nařežeme vaši kulatinu přímo na místě': 'Chúng tôi xẻ gỗ tròn của bạn ngay tại chỗ',
-    'Mobilní katr, energetická štěpka a zpracování dřeva. Spolehlivě už od roku 1999.': 'Máy cưa di động, dăm gỗ năng lượng và chế biến gỗ. Uy tín từ năm 1999.',
-    '📞 Zavolat 777 683 851': '📞 Gọi 777 683 851', 'Domluvit pořez': 'Đặt lịch xẻ gỗ',
-    'od 1999': 'từ 1999', 'zkušenosti s pořezem': 'kinh nghiệm xẻ gỗ', 'max. délka kmene': 'chiều dài thân gỗ tối đa',
-    'doprava stroje': 'vận chuyển máy', 'nespokojenost = zdarma': 'không hài lòng = miễn phí',
+    '☰ Menu': ['☰ Menu', '☰ メニュー'], 'Služby': ['Services', 'サービス'], 'Ceník': ['Prices', '料金'],
+    'Technické info': ['Technical info', '技術情報'], 'Fotogalerie': ['Gallery', '写真'], 'Videa': ['Videos', '動画'],
+    'Poptávka': ['Enquiry', 'お問い合わせ'], 'Kontakt': ['Contact', '連絡先'],
+    'Nařežeme vaši kulatinu přímo na místě': ['We saw your logs right on site', '丸太をその場で製材します'],
+    'Mobilní katr, energetická štěpka a zpracování dřeva. Spolehlivě už od roku 1999.': ['Mobile sawmill, energy wood chips and timber processing. Reliable since 1999.', '移動式製材機、燃料用ウッドチップ、木材加工。1999年からの確かな実績。'],
+    '📞 Zavolat 777 683 851': ['📞 Call +420 777 683 851', '📞 電話 +420 777 683 851'],
+    'Zavolat 777 683 851': ['Call +420 777 683 851', '+420 777 683 851に電話する'],
+    'Domluvit pořez': ['Book a sawing job', '製材を予約する'],
+    'od 1999': ['since 1999', '1999年から'], 'zkušenosti s pořezem': ['of sawing experience', '製材の経験'],
+    'max. délka kmene': ['max. log length', '丸太の最大長'], 'doprava stroje': ['machine transport', '機械の運搬費'],
+    'nespokojenost = zdarma': ['not satisfied = free', 'ご不満なら無料'],
     // services
-    'Co pro vás uděláme': 'Chúng tôi làm gì cho bạn', 'Nabízené služby': 'Dịch vụ của chúng tôi',
-    'Přijedeme s mobilním katrem až k vám a vše zpracujeme na místě.': 'Chúng tôi mang máy cưa di động đến tận nơi và xử lý mọi thứ ngay tại chỗ.',
-    'Pořez kulatiny mobilním katrem u zákazníka': 'Xẻ gỗ tròn bằng máy cưa di động tại chỗ khách hàng',
-    'délka kmene do 10 m': 'chiều dài thân gỗ đến 10 m', 'maximální průměr kmene 100 cm': 'đường kính thân gỗ tối đa 100 cm',
-    'jakýkoliv sortiment včetně hranění': 'mọi quy cách, kể cả gỗ vuông cạnh', 'zpracováváme i tvrdé dřevo': 'xẻ được cả gỗ cứng',
-    'doprava stroje na místo pořezu zdarma': 'miễn phí vận chuyển máy đến nơi xẻ',
-    'Zpracování těžebních zbytků': 'Xử lý phế phẩm khai thác gỗ',
-    'výroba zelené ekologické štěpky pro spalování v elektrárnách – označení O2': 'sản xuất dăm gỗ xanh thân thiện môi trường để đốt trong nhà máy điện – loại O2',
-    'nákup a prodej štěpky': 'mua và bán dăm gỗ', 'úklid mýtiny po těžbě': 'dọn dẹp bãi rừng sau khai thác',
-    'Další služby': 'Dịch vụ khác',
-    'kvalitní sušení truhlářského řeziva v kondenzační sušárně – do délky 4 m': 'sấy gỗ mộc chất lượng cao trong lò sấy ngưng tụ – dài đến 4 m',
-    'strojní krácení a štípání palivového dřeva (možné u domu i v lese)': 'cắt khúc và chẻ củi bằng máy (tại nhà hoặc trong rừng)',
-    'pronájem strojů': 'cho thuê máy móc',
-    'Co z vaší kulatiny nařežeme': 'Chúng tôi xẻ được gì từ gỗ tròn của bạn',
-    'Trámy': 'Dầm', 'Krokve': 'Kèo mái', 'Hranoly': 'Gỗ hộp', 'Fošny': 'Ván dày', 'Prkna': 'Ván',
-    'Latě': 'Lati', 'Hraněné řezivo': 'Gỗ xẻ vuông cạnh', 'Tvrdé dřevo': 'Gỗ cứng',
-    'Proč mobilní katr': 'Vì sao chọn máy cưa di động',
-    'Nevozíte dřevo na pilu, pila přijede za vámi.': 'Bạn không cần chở gỗ đến xưởng – xưởng cưa sẽ đến với bạn.',
-    'Žádný převoz dřeva': 'Không phải chở gỗ',
-    'Ušetříte za odvoz kulatiny na pilu a řeziva zpátky.': 'Tiết kiệm chi phí chở gỗ tròn đến xưởng và chở gỗ xẻ về.',
-    'Doprava stroje zdarma': 'Miễn phí vận chuyển máy',
-    'Katr přivezeme na místo pořezu bez příplatku.': 'Chúng tôi chở máy cưa đến nơi xẻ mà không tính thêm phí.',
-    'Vše zůstane vám': 'Mọi thứ thuộc về bạn',
-    'Odřezky a piliny vám zůstanou na topení či podestýlku.': 'Bìa gỗ và mùn cưa để lại cho bạn làm chất đốt hoặc lót chuồng.',
-    'Pořez zdarma, když nebudete spokojeni': 'Xẻ miễn phí nếu bạn không hài lòng',
-    'Za svou práci ručíme. Řežeme od roku 1999.': 'Chúng tôi bảo đảm chất lượng công việc. Xẻ gỗ từ năm 1999.',
+    'Co pro vás uděláme': ['What we do for you', '私たちにできること'], 'Nabízené služby': ['Our services', 'サービス内容'],
+    'Přijedeme s mobilním katrem až k vám a vše zpracujeme na místě.': ['We bring the mobile sawmill to you and process everything on site.', '移動式製材機でお伺いし、すべてその場で加工します。'],
+    'Pořez kulatiny mobilním katrem u zákazníka': ['Sawing logs with a mobile sawmill at your place', 'お客様の現場での移動式製材機による丸太製材'],
+    'délka kmene do 10 m': ['log length up to 10 m', '丸太の長さ10 mまで'],
+    'maximální průměr kmene 100 cm': ['maximum log diameter 100 cm', '丸太の最大直径100 cm'],
+    'jakýkoliv sortiment včetně hranění': ['any dimensions, including edged timber', 'あらゆる寸法に対応（耳すり加工を含む）'],
+    'zpracováváme i tvrdé dřevo': ['we also saw hardwood', '広葉樹（硬材）も加工します'],
+    'doprava stroje na místo pořezu zdarma': ['free transport of the machine to the site', '現場までの機械運搬は無料'],
+    'Zpracování těžebních zbytků': ['Processing of logging residues', '伐採残材の処理'],
+    'výroba zelené ekologické štěpky pro spalování v elektrárnách – označení O2': ['production of green eco wood chips for power plants – grade O2', '発電所向け燃料用グリーンウッドチップの製造（O2等級）'],
+    'nákup a prodej štěpky': ['buying and selling wood chips', 'ウッドチップの買取・販売'],
+    'úklid mýtiny po těžbě': ['clearing the cutting site after logging', '伐採後の現場の片付け'],
+    'Další služby': ['More services', 'その他のサービス'],
+    'kvalitní sušení truhlářského řeziva v kondenzační sušárně – do délky 4 m': ['quality drying of joinery timber in a condensation kiln – up to 4 m long', '凝縮式乾燥機による家具・建具用材の乾燥（長さ4 mまで）'],
+    'strojní krácení a štípání palivového dřeva (možné u domu i v lese)': ['machine cutting and splitting of firewood (at your house or in the forest)', '薪の機械による玉切り・薪割り（ご自宅でも森でも）'],
+    'pronájem strojů': ['machine rental', '機械のレンタル'],
+    'Co z vaší kulatiny nařežeme': ['What we saw from your logs', '丸太から製材できるもの'],
+    'Trámy': ['Beams', '梁'], 'Krokve': ['Rafters', '垂木'], 'Hranoly': ['Square timber', '角材'], 'Fošny': ['Planks', '厚板'],
+    'Prkna': ['Boards', '板'], 'Latě': ['Battens', '桟木'], 'Hraněné řezivo': ['Edged timber', '耳すり材'], 'Tvrdé dřevo': ['Hardwood', '広葉樹材'],
+    'Proč mobilní katr': ['Why a mobile sawmill', '移動式製材機を選ぶ理由'],
+    'Nevozíte dřevo na pilu, pila přijede za vámi.': ['You don’t haul wood to the sawmill – the sawmill comes to you.', '木材を製材所へ運ぶ必要はありません。製材機がお伺いします。'],
+    'Žádný převoz dřeva': ['No hauling of wood', '木材の運搬不要'],
+    'Ušetříte za odvoz kulatiny na pilu a řeziva zpátky.': ['You save on taking logs to a sawmill and bringing the timber back.', '丸太を製材所へ運び、製材品を持ち帰る費用が節約できます。'],
+    'Doprava stroje zdarma': ['Free machine transport', '機械の運搬無料'],
+    'Katr přivezeme na místo pořezu bez příplatku.': ['We bring the sawmill to the site at no extra charge.', '追加料金なしで製材機を現場までお持ちします。'],
+    'Vše zůstane vám': ['You keep everything', 'すべてお客様のもの'],
+    'Odřezky a piliny vám zůstanou na topení či podestýlku.': ['Offcuts and sawdust stay with you for heating or bedding.', '端材やおがくずは燃料や敷料としてお使いいただけます。'],
+    'Pořez zdarma, když nebudete spokojeni': ['Free sawing if you are not satisfied', 'ご満足いただけなければ製材無料'],
+    'Za svou práci ručíme. Řežeme od roku 1999.': ['We stand behind our work. Sawing since 1999.', '仕事の品質を保証します。1999年から製材しています。'],
     // prices
-    'Kolik to stojí': 'Chi phí bao nhiêu',
-    'Férové ceny, věrnostní slevy a doprava stroje zdarma.': 'Giá công bằng, giảm giá cho khách quen và miễn phí vận chuyển máy.',
-    'Ceník pořezu kulatiny': 'Bảng giá xẻ gỗ tròn', 'od 1 100 Kč/m³': 'từ 1\u00a0100 Kč/m³',
-    'poskytujeme věrnostní slevy na opakovaný pořez': 'giảm giá cho khách hàng xẻ gỗ nhiều lần',
-    'doprava stroje na místo pořezu je zdarma': 'vận chuyển máy đến nơi xẻ miễn phí',
-    'pro aktuální ceník volejte, prosím,': 'để biết giá hiện tại, vui lòng gọi',
-    ', nebo nám pošlete': ', hoặc gửi cho chúng tôi', 'poptávku': 'yêu cầu báo giá',
-    'Ceník úklidu po těžbě': 'Bảng giá dọn dẹp sau khai thác', 'za těžební zbytky': 'đổi lấy phế phẩm',
-    'za úklid mýtiny si odvezeme těžební zbytky': 'thay cho tiền công dọn bãi rừng, chúng tôi nhận phế phẩm khai thác',
-    'ze zbytků vyrobíme energetickou štěpku O2': 'từ phế phẩm chúng tôi sản xuất dăm gỗ năng lượng O2',
+    'Kolik to stojí': ['What it costs', '料金について'],
+    'Férové ceny, věrnostní slevy a doprava stroje zdarma.': ['Fair prices, loyalty discounts and free machine transport.', '適正価格、リピーター割引、機械の運搬無料。'],
+    'Ceník pořezu kulatiny': ['Log sawing prices', '丸太製材の料金'],
+    'od 1 100 Kč/m³': ['from CZK 1' + NBSP + '100/m³', '1' + NBSP + '100 CZK/m³から'],
+    'poskytujeme věrnostní slevy na opakovaný pořez': ['loyalty discounts for repeat jobs', 'リピーターのお客様には割引があります'],
+    'doprava stroje na místo pořezu je zdarma': ['machine transport to the site is free', '現場までの機械運搬は無料です'],
+    'pro aktuální ceník volejte, prosím,': ['for current prices please call', '最新の料金はお電話で'],
+    ', nebo nám pošlete': [', or send us an', '、または'],
+    'poptávku': ['enquiry', 'お問い合わせフォーム'],
+    'Ceník úklidu po těžbě': ['Post-logging clean-up prices', '伐採後の片付け料金'],
+    'za těžební zbytky': ['in exchange for residues', '残材と引き換え'],
+    'za úklid mýtiny si odvezeme těžební zbytky': ['instead of payment for clearing the site we take the logging residues', '片付け費用の代わりに伐採残材を引き取ります'],
+    'ze zbytků vyrobíme energetickou štěpku O2': ['we turn the residues into O2 energy wood chips', '残材からO2等級の燃料用チップを製造します'],
     // technical info
-    'Než přijedeme': 'Trước khi chúng tôi đến', 'Technické informace': 'Thông tin kỹ thuật',
-    'Co katr potřebuje a jak se na pořez připravit, abychom mohli hned začít.': 'Máy cưa cần gì và cách chuẩn bị để chúng tôi có thể bắt đầu ngay.',
-    'maximální průměr kmene': 'đường kính thân gỗ tối đa',
-    'průměrná spotřeba na 1 m³ kulatiny (v hrubém stavu)': 'điện năng tiêu thụ trung bình cho 1 m³ gỗ tròn (gỗ thô)',
-    'třífázová přípojka, jistič min. 20 A': 'điện ba pha, aptomat tối thiểu 20 A',
-    'Připojení k elektrické síti': 'Đấu nối điện', 'přípojka třífázového proudu 380 V': 'nguồn điện ba pha 380 V',
-    'jistič 20 A s motorovou charakteristikou označený písmenem D, nebo jakýkoliv jistič 25 A': 'aptomat 20 A loại dùng cho động cơ (đặc tính D), hoặc bất kỳ aptomat 25 A nào',
-    'průměrná spotřeba stroje je 1,5–2,5 kWh na 1 m³ kulatiny (v hrubém stavu)': 'điện năng tiêu thụ trung bình của máy là 1,5–2,5 kWh cho 1 m³ gỗ tròn (gỗ thô)',
-    'Jak se připravit na pořez': 'Cách chuẩn bị trước khi xẻ gỗ',
-    'Rovné místo pro postavení katru s dobrým příjezdem.': 'Mặt bằng phẳng để đặt máy cưa, xe ra vào thuận tiện.',
-    'Kulatinu složenou tak, aby šla dobře navalit na katr.': 'Gỗ tròn được xếp sao cho dễ lăn lên máy cưa.',
-    'Místo, kam budeme skládat hotové řezivo.': 'Chỗ để xếp gỗ xẻ thành phẩm.',
-    'Přípojku 380 V s jističem 20 A (charakteristika D) nebo 25 A.': 'Nguồn điện 380 V với aptomat 20 A (đặc tính D) hoặc 25 A.',
-    'Seznam, jaké řezivo a v jakých rozměrech chcete.': 'Danh sách loại gỗ xẻ và kích thước bạn cần.',
+    'Než přijedeme': ['Before we arrive', 'お伺いする前に'], 'Technické informace': ['Technical information', '技術情報'],
+    'Co katr potřebuje a jak se na pořez připravit, abychom mohli hned začít.': ['What the sawmill needs and how to prepare so we can start right away.', 'すぐに作業を始められるよう、製材機に必要なものと準備についてご案内します。'],
+    'maximální průměr kmene': ['maximum log diameter', '丸太の最大直径'],
+    'průměrná spotřeba na 1 m³ kulatiny (v hrubém stavu)': ['average consumption per 1 m³ of logs (unprocessed)', '丸太1 m³あたりの平均消費電力量（未加工材）'],
+    'třífázová přípojka, jistič min. 20 A': ['three-phase supply, breaker min. 20 A', '三相電源、ブレーカー20 A以上'],
+    'Připojení k elektrické síti': ['Power connection', '電源の接続'],
+    'přípojka třífázového proudu 380 V': ['three-phase 380 V power supply', '三相380 V電源'],
+    'jistič 20 A s motorovou charakteristikou označený písmenem D, nebo jakýkoliv jistič 25 A': ['20 A circuit breaker with motor characteristic (type D), or any 25 A breaker', 'モーター用特性（Dタイプ）の20 Aブレーカー、または任意の25 Aブレーカー'],
+    'průměrná spotřeba stroje je 1,5–2,5 kWh na 1 m³ kulatiny (v hrubém stavu)': ['average machine consumption is 1.5–2.5 kWh per 1 m³ of logs (unprocessed)', '機械の平均消費電力量は丸太1 m³あたり1.5〜2.5 kWh（未加工材）'],
+    '1,5–2,5 kWh': ['1.5–2.5 kWh', '1.5〜2.5 kWh'],
+    'Jak se připravit na pořez': ['How to prepare for sawing', '製材の準備'],
+    'Rovné místo pro postavení katru s dobrým příjezdem.': ['A level spot for the sawmill with good access.', '製材機を設置できる平らな場所と、車両が入れる通路。'],
+    'Kulatinu složenou tak, aby šla dobře navalit na katr.': ['Logs stacked so they can easily be rolled onto the sawmill.', '製材機に載せやすいように積んだ丸太。'],
+    'Místo, kam budeme skládat hotové řezivo.': ['A place to stack the finished timber.', '製材品を積み置く場所。'],
+    'Přípojku 380 V s jističem 20 A (charakteristika D) nebo 25 A.': ['A 380 V supply with a 20 A (type D) or 25 A breaker.', '20 A（Dタイプ）または25 Aブレーカー付きの380 V電源。'],
+    'Seznam, jaké řezivo a v jakých rozměrech chcete.': ['A list of the timber and sizes you want.', 'ご希望の製材品と寸法のリスト。'],
     // gallery and videos
-    'Z naší práce': 'Công việc của chúng tôi',
-    'Mobilní katr, kulatina, řezivo, štěpka a technika, se kterou pracujeme.': 'Máy cưa di động, gỗ tròn, gỗ xẻ, dăm gỗ và máy móc chúng tôi sử dụng.',
-    'Jak pracujeme': 'Cách chúng tôi làm việc',
-    'Výroba energetické štěpky': 'Sản xuất dăm gỗ năng lượng',
-    'Traktor s hydraulickou rukou podává větve rovnou do štěpkovače.': 'Máy kéo có cần cẩu thủy lực đưa cành cây thẳng vào máy băm dăm.',
-    'Řez kulatiny': 'Xẻ gỗ tròn',
-    'Pásová pila projíždí kmenem a odřezává jedno prkno za druhým.': 'Lưỡi cưa vòng chạy dọc thân gỗ và xẻ từng tấm ván một.',
-    'Kmen připravený k řezu': 'Thân gỗ sẵn sàng để xẻ',
-    'Kulatina upnutá na loži katru přímo u zákazníka.': 'Gỗ tròn được kẹp trên bệ máy cưa ngay tại chỗ khách hàng.',
-    'Přesné nastavení rozměru': 'Cài đặt kích thước chính xác',
-    'Tloušťku řeziva nastavujeme na ovládacím panelu.': 'Độ dày ván được cài đặt trên bảng điều khiển.',
+    'Z naší práce': ['From our work', '私たちの仕事'],
+    'Mobilní katr, kulatina, řezivo, štěpka a technika, se kterou pracujeme.': ['The mobile sawmill, logs, timber, wood chips and the machines we work with.', '移動式製材機、丸太、製材品、ウッドチップ、そして使用している機械。'],
+    'Jak pracujeme': ['How we work', '作業の様子'],
+    'Výroba energetické štěpky': ['Making energy wood chips', '燃料用チップの製造'],
+    'Traktor s hydraulickou rukou podává větve rovnou do štěpkovače.': ['A tractor with a hydraulic crane feeds branches straight into the chipper.', '油圧クレーン付きトラクターが枝をチッパーに直接投入します。'],
+    'Řez kulatiny': ['Sawing a log', '丸太の製材'],
+    'Pásová pila projíždí kmenem a odřezává jedno prkno za druhým.': ['The band saw runs through the log and cuts one board after another.', '帯のこが丸太を進み、板を一枚ずつ切り出します。'],
+    'Kmen připravený k řezu': ['A log ready to be sawn', '製材前の丸太'],
+    'Kulatina upnutá na loži katru přímo u zákazníka.': ['A log clamped on the sawmill bed right at the customer’s place.', 'お客様の現場で製材機の台に固定された丸太。'],
+    'Přesné nastavení rozměru': ['Precise size setting', '正確な寸法設定'],
+    'Tloušťku řeziva nastavujeme na ovládacím panelu.': ['We set the board thickness on the control panel.', '板の厚さは操作パネルで設定します。'],
     // enquiry form
-    'Nezávazná poptávka': 'Yêu cầu báo giá miễn phí',
-    'Vyplňte pár údajů a ozveme se vám na uvedené telefonní číslo.': 'Điền vài thông tin, chúng tôi sẽ gọi lại theo số điện thoại bạn cung cấp.',
-    'Jméno / název firmy': 'Họ tên / tên công ty', 'Telefonní číslo': 'Số điện thoại',
-    'Místo pořezu (obec, okres)': 'Nơi xẻ gỗ (thị trấn, huyện)', 'Přibližný objem kulatiny': 'Khối lượng gỗ tròn ước tính',
-    'Nejzazší termín pořezu': 'Thời hạn xẻ muộn nhất', 'Dotaz / poznámka': 'Câu hỏi / ghi chú',
-    'Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Podrobnosti najdete v': 'Thông tin trong biểu mẫu chỉ được dùng để xử lý yêu cầu của bạn. Chi tiết xem tại',
-    'zásadách ochrany osobních údajů': 'chính sách bảo vệ dữ liệu cá nhân (tiếng Séc)',
-    'Odeslat poptávku': 'Gửi yêu cầu', 'povinný údaj': 'thông tin bắt buộc',
-    'Raději zavoláte?': 'Bạn muốn gọi điện?', 'Domluvíme se rovnou po telefonu.': 'Chúng ta có thể trao đổi ngay qua điện thoại.',
-    'Co se hodí uvést': 'Nên cho chúng tôi biết', 'kolik je zhruba kulatiny a jak je dlouhá': 'khoảng bao nhiêu gỗ tròn và dài bao nhiêu',
-    'jaké řezivo potřebujete (trámy, fošny, prkna…)': 'bạn cần loại gỗ xẻ nào (dầm, ván dày, ván…)',
-    'kde se bude řezat a jak je to místo přístupné': 'xẻ ở đâu và xe có vào được nơi đó không',
-    'Vyplňte prosím jméno a telefon.': 'Vui lòng điền họ tên và số điện thoại.',
-    'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.': 'Đây là bản xem trước của trang web – biểu mẫu chưa gửi đi được. Vui lòng gọi 777 683 851.',
+    'Nezávazná poptávka': ['Free, no-obligation enquiry', '無料・お気軽にお問い合わせ'],
+    'Vyplňte pár údajů a ozveme se vám na uvedené telefonní číslo.': ['Fill in a few details and we will call you back.', '必要事項をご記入いただければ、ご記載の電話番号にご連絡します。'],
+    'Jméno / název firmy': ['Name / company', 'お名前／会社名'], 'Telefonní číslo': ['Phone number', '電話番号'],
+    'Místo pořezu (obec, okres)': ['Sawing location (town, district)', '製材場所（市町村・地区）'],
+    'Přibližný objem kulatiny': ['Approximate volume of logs', '丸太のおおよその量'],
+    'Nejzazší termín pořezu': ['Latest date for sawing', '製材の希望期限'], 'Dotaz / poznámka': ['Question / note', 'ご質問・備考'],
+    'Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Podrobnosti najdete v': ['We use the details from this form only to handle your enquiry. Details are in our', 'フォームの情報はお問い合わせへの対応にのみ使用します。詳しくは'],
+    'zásadách ochrany osobních údajů': ['privacy policy (in Czech)', '個人情報保護方針（チェコ語）をご覧ください'],
+    'Odeslat poptávku': ['Send enquiry', '送信する'], 'povinný údaj': ['required', '必須項目'],
+    'Raději zavoláte?': ['Rather call?', 'お電話でも'], 'Domluvíme se rovnou po telefonu.': ['We can arrange everything by phone.', 'お電話で直接ご相談いただけます。'],
+    'Co se hodí uvést': ['Useful to mention', 'お伝えいただきたいこと'],
+    'kolik je zhruba kulatiny a jak je dlouhá': ['roughly how many logs there are and how long they are', '丸太のおおよその量と長さ'],
+    'jaké řezivo potřebujete (trámy, fošny, prkna…)': ['what timber you need (beams, planks, boards…)', '必要な製材品（梁、厚板、板など）'],
+    'kde se bude řezat a jak je to místo přístupné': ['where the sawing will be and how accessible the place is', '製材場所と、そこまでの車両の進入方法'],
+    'Vyplňte prosím jméno a telefon.': ['Please fill in your name and phone number.', 'お名前と電話番号をご記入ください。'],
+    'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.': ['This is a website preview – the form does not send anything yet. Please call +420 777 683 851.', 'これはプレビュー版のため、フォームはまだ送信されません。+420 777 683 851までお電話ください。'],
     // contact and footer
-    'Jsme tu pro vás': 'Chúng tôi luôn sẵn sàng',
-    'Zavolejte, napište nebo nás najděte ve Světlé nad Sázavou.': 'Hãy gọi điện, gửi e-mail hoặc đến gặp chúng tôi tại Světlá nad Sázavou.',
-    'Mobil': 'Di động', 'Telefon': 'Điện thoại', 'Mobil:': 'Di động:', 'Telefon:': 'Điện thoại:',
-    'Podnikatel:': 'Chủ doanh nghiệp:', 'IČ:': 'Mã số doanh nghiệp (IČ):', 'Místo podnikání:': 'Địa chỉ kinh doanh:',
-    'Kam jezdíme:': 'Phạm vi phục vụ:', 'celá Česká republika, po dohodě kamkoliv': 'toàn Cộng hòa Séc, đi bất cứ đâu theo thỏa thuận',
-    'prohlášení o ochraně osobních údajů': 'chính sách bảo vệ dữ liệu cá nhân (tiếng Séc)',
-    'Zobrazit na Mapy.cz': 'Xem trên Mapy.cz',
-    'Pořez kulatiny mobilním katrem, energetická štěpka a zpracování dřeva. Od roku 1999.': 'Xẻ gỗ tròn bằng máy cưa di động, dăm gỗ năng lượng và chế biến gỗ. Từ năm 1999.',
-    'Na stránce': 'Trên trang', 'Ochrana osobních údajů (GDPR)': 'Bảo vệ dữ liệu cá nhân (GDPR, tiếng Séc)',
+    'Jsme tu pro vás': ['We are here for you', 'お気軽にどうぞ'],
+    'Zavolejte, napište nebo nás najděte ve Světlé nad Sázavou.': ['Call us, write to us or find us in Světlá nad Sázavou.', 'お電話、メール、またはスヴィェトラー・ナド・サーザヴォウ（Světlá nad Sázavou）までお越しください。'],
+    'Mobil': ['Mobile', '携帯電話'], 'Telefon': ['Phone', '電話'], 'Mobil:': ['Mobile:', '携帯電話：'], 'Telefon:': ['Phone:', '電話：'],
+    'Podnikatel:': ['Business owner:', '事業者：'], 'IČ:': ['Company ID (IČ):', '事業者番号（IČ）：'], 'Místo podnikání:': ['Business address:', '所在地：'],
+    'Kam jezdíme:': ['Where we go:', '対応地域：'],
+    'celá Česká republika, po dohodě kamkoliv': ['the whole Czech Republic, anywhere by arrangement', 'チェコ全土、ご相談によりどこへでも'],
+    'prohlášení o ochraně osobních údajů': ['privacy policy (in Czech)', '個人情報保護方針（チェコ語）'],
+    'Zobrazit na Mapy.cz': ['Show on Mapy.cz', 'Mapy.czで表示'],
+    'Pořez kulatiny mobilním katrem, energetická štěpka a zpracování dřeva. Od roku 1999.': ['Log sawing with a mobile sawmill, energy wood chips and timber processing. Since 1999.', '移動式製材機による丸太製材、燃料用ウッドチップ、木材加工。1999年から。'],
+    'Na stránce': ['On this page', 'このページ'],
+    'Ochrana osobních údajů (GDPR)': ['Privacy policy (GDPR, in Czech)', '個人情報保護（GDPR・チェコ語）'],
     // image descriptions and button labels
-    'Mobilní pásová pila při pořezu kulatiny': 'Máy cưa vòng di động đang xẻ gỗ tròn',
-    'Mobilní katr – Zdeněk Novotný': 'Máy cưa di động – Zdeněk Novotný',
-    'Mobilní katr – 3D pila s nápisem': 'Máy cưa di động – lưỡi cưa 3D có chữ',
-    'Stromek a vykukující zajíc': 'Cây thông và chú thỏ ló đầu', 'Linková kresba smrku a zajíce': 'Hình vẽ cây vân sam và chú thỏ',
-    'Mobilní katr při pořezu': 'Máy cưa di động đang xẻ gỗ', 'Energetická štěpka': 'Dăm gỗ năng lượng', 'Hotové řezivo': 'Gỗ xẻ thành phẩm',
-    'Předchozí fotografie': 'Ảnh trước', 'Další fotografie': 'Ảnh tiếp theo', 'Fotografie – posouvejte do stran': 'Hình ảnh – vuốt sang ngang',
-    'Fotografie': 'Hình ảnh', 'Zavřít': 'Đóng', 'Předchozí': 'Trước', 'Další': 'Tiếp', 'Předchozí video': 'Video trước', 'Další video': 'Video tiếp theo',
-    'Volba jazyka': 'Chọn ngôn ngữ'
+    'Mobilní pásová pila při pořezu kulatiny': ['Mobile band sawmill cutting a log', '丸太を製材中の移動式帯のこ製材機'],
+    'Mobilní katr – Zdeněk Novotný': ['Mobile sawmill – Zdeněk Novotný', '移動式製材 – Zdeněk Novotný'],
+    'Mobilní katr – 3D pila s nápisem': ['Mobile sawmill – 3D saw blade with lettering', '移動式製材 – 文字入りの3Dのこ刃'],
+    'Stromek a vykukující zajíc': ['A tree and a peeking hare', '木と顔をのぞかせるウサギ'],
+    'Linková kresba smrku a zajíce': ['Line drawing of a spruce and a hare', 'トウヒとウサギの線画'],
+    'Mobilní katr při pořezu': ['The mobile sawmill at work', '製材中の移動式製材機'], 'Energetická štěpka': ['Energy wood chips', '燃料用ウッドチップ'],
+    'Hotové řezivo': ['Finished timber', '製材品'],
+    'Předchozí fotografie': ['Previous photo', '前の写真'], 'Další fotografie': ['Next photo', '次の写真'],
+    'Fotografie – posouvejte do stran': ['Photos – swipe sideways', '写真 – 横にスワイプ'],
+    'Fotografie': ['Photo', '写真'], 'Zavřít': ['Close', '閉じる'], 'Předchozí': ['Previous', '前へ'], 'Další': ['Next', '次へ'],
+    'Předchozí video': ['Previous video', '前の動画'], 'Další video': ['Next video', '次の動画']
   };
+  var JAZYKY = { en: 0, ja: 1 };
   var VZORY = [
-    [/^(\d+ \/ \d+) · posouvejte do stran$/, '$1 · vuốt sang ngang'],
-    [/^Fotografie (\d+) z naší práce$/, 'Ảnh $1 về công việc của chúng tôi'],
-    [/^Přehrát video (.+) se zvukem$/, function (m, x) { return 'Phát video ' + (VI[x] || x) + ' có âm thanh'; }]
+    [/^(\d+ \/ \d+) · posouvejte do stran$/, function (m) { return [m[1] + ' · swipe sideways', m[1] + ' · 横にスワイプ']; }],
+    [/^Fotografie (\d+) z naší práce$/, function (m) { return ['Photo ' + m[1] + ' of our work', '作業写真 ' + m[1]]; }],
+    [/^Přehrát video (.+) se zvukem$/, function (m) {
+      var n = T[m[1]] || [m[1], m[1]];
+      return ['Play the video “' + n[0] + '” with sound', '動画「' + n[1] + '」を音声付きで再生'];
+    }]
   ];
-  var TITULEK = 'Máy cưa di động Zdeněk Novotný – xẻ gỗ tròn tại chỗ';
+  var TITULKY = ['Mobile sawmill Zdeněk Novotný – log sawing on site', '移動式製材 Zdeněk Novotný – 丸太の出張製材'];
   var ATR = ['alt', 'aria-label', 'placeholder', 'title'];
+  var ix = -1;   // index of the current foreign language, -1 = Czech
 
+  function klic(text) { return text.replace(/\s+/g, ' ').trim(); }
+  function jeCesky(k) {
+    return Object.prototype.hasOwnProperty.call(T, k) || VZORY.some(function (v) { return v[0].test(k); });
+  }
   function preloz(text) {
-    var k = text.replace(/\s+/g, ' ').trim();
-    if (!k) return null;
-    if (Object.prototype.hasOwnProperty.call(VI, k)) return VI[k];
-    for (var i = 0; i < VZORY.length; i++) if (VZORY[i][0].test(k)) return k.replace(VZORY[i][0], VZORY[i][1]);
+    var k = klic(text);
+    if (!k || ix < 0) return null;
+    if (Object.prototype.hasOwnProperty.call(T, k)) return T[k][ix];
+    for (var i = 0; i < VZORY.length; i++) {
+      var m = k.match(VZORY[i][0]);
+      if (m) return VZORY[i][1](m)[ix];
+    }
     return null;
   }
-  // the owner's tuning panel, scripts and drawings stay as they are
+  // the owner's tuning panel, scripts, drawings and the switch itself stay as they are
   function vynech(el) { return !el || !!el.closest('script,style,#ladeni,svg,.jazyky'); }
 
-  var puvodni = new Map(), puvodniAtr = new Map(), puvodniTitulek = document.title, zapnuto = false;
+  var puvodni = new Map(), puvodniAtr = new Map(), puvodniTitulek = document.title;
   function prelozUzel(n) {
     if (vynech(n.parentElement)) return;
     var v = n.nodeValue, p = preloz(v);
@@ -160,31 +193,33 @@
   var hlidac = new MutationObserver(function (zmeny) {
     zmeny.forEach(function (z) {
       if (z.type === 'characterData') {
-        if (preloz(z.target.nodeValue) !== null) puvodni.set(z.target, z.target.nodeValue);
+        if (jeCesky(klic(z.target.nodeValue))) puvodni.set(z.target, z.target.nodeValue);
         prelozUzel(z.target);
       } else z.addedNodes.forEach(prelozVse);
     });
   });
+  function obnov() {   // back to the Czech written in the page
+    hlidac.disconnect();
+    puvodni.forEach(function (v, n) { n.nodeValue = v; });
+    puvodniAtr.forEach(function (o, el) { for (var a in o) el.setAttribute(a, o[a]); });
+    puvodni.clear(); puvodniAtr.clear();
+    document.title = puvodniTitulek;
+  }
 
   var tlacitka = [].slice.call(document.querySelectorAll('.jazyky button'));
   function nastav(j) {
-    j = j === 'vi' ? 'vi' : 'cs';
+    if (!(j in JAZYKY)) j = 'cs';
     try { localStorage.setItem('mobilnikatr-jazyk', j); } catch (e) {}
     document.documentElement.lang = j;
     tlacitka.forEach(function (b) { var ano = b.dataset.j === j; b.classList.toggle('aktivni', ano); b.setAttribute('aria-pressed', ano); });
-    if (j === 'vi' && !zapnuto) {
-      zapnuto = true;
-      prelozVse(document.body);
-      document.title = TITULEK;
-      hlidac.observe(document.body, { childList: true, subtree: true, characterData: true });
-    } else if (j === 'cs' && zapnuto) {
-      zapnuto = false;
-      hlidac.disconnect();
-      puvodni.forEach(function (v, n) { n.nodeValue = v; });
-      puvodniAtr.forEach(function (o, el) { for (var a in o) el.setAttribute(a, o[a]); });
-      puvodni.clear(); puvodniAtr.clear();
-      document.title = puvodniTitulek;
-    }
+    var nove = j === 'cs' ? -1 : JAZYKY[j];
+    if (nove === ix) return;
+    if (ix >= 0) obnov();
+    ix = nove;
+    if (ix < 0) return;
+    prelozVse(document.body);
+    document.title = TITULKY[ix];
+    hlidac.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   tlacitka.forEach(function (b) { b.addEventListener('click', function () { nastav(b.dataset.j); }); });
   var zAdresy = new URLSearchParams(location.search).get('lang');
