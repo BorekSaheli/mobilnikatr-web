@@ -101,14 +101,14 @@ obsah = f'''<!-- OBSAH START -->
     <div class="parametr"><b>10 m</b><span>max. délka kmene</span></div>
     <div class="parametr"><b>100 cm</b><span>maximální průměr kmene</span></div>
     <div class="parametr"><b>1,5–2,5 kWh</b><span>průměrná spotřeba na 1 m³ kulatiny (v hrubém stavu)</span></div>
-    <div class="parametr"><b>380 V</b><span>třífázová přípojka</span></div>
+    <div class="parametr"><b>380 V</b><span>třífázová přípojka, jistič min. 20 A</span></div>
   </div>
   <div class="dve">
     <div>
       <h3 style="font-size:22px;margin:0 0 12px">Připojení k elektrické síti</h3>
       <ul class="seznam">
         <li>přípojka třífázového proudu 380 V</li>
-        <li>jistič 16 A s motorovou charakteristikou označený písmenem D, nebo jakýkoliv jistič 25 A</li>
+        <li>jistič 20 A s motorovou charakteristikou označený písmenem D, nebo jakýkoliv jistič 25 A</li>
         <li>průměrná spotřeba stroje je 1,5–2,5 kWh na 1 m³ kulatiny (v hrubém stavu)</li>
       </ul>
     </div>
@@ -118,7 +118,7 @@ obsah = f'''<!-- OBSAH START -->
         <li>Rovné místo pro postavení katru s dobrým příjezdem.</li>
         <li>Kulatinu složenou tak, aby šla dobře navalit na katr.</li>
         <li>Místo, kam budeme skládat hotové řezivo.</li>
-        <li>Přípojku 380 V s jističem 16 A (charakteristika D) nebo 25 A.</li>
+        <li>Přípojku 380 V s jističem 20 A (charakteristika D) nebo 25 A.</li>
         <li>Seznam, jaké řezivo a v jakých rozměrech chcete.</li>
       </ol>
     </div>
