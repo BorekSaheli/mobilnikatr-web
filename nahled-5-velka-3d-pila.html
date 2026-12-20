@@ -190,16 +190,15 @@
       }
       box.addEventListener('pointerenter', ozivit);
       box.addEventListener('click', ozivit);
-      // also when the mouse moves anywhere on the page, or a finger touches the screen –
-      // only while the tree is on screen, and at most once every 3 s so it stays a small surprise
-      var videt = false, posledni = 0;
-      new IntersectionObserver(function (e) { videt = e[0].isIntersecting; }).observe(box);
+      // also when the page scrolls, or a finger touches the screen – only while the tree
+      // is on screen, and not again while the ears are still twitching
       function obcas() {
-        var t = Date.now();
-        if (!videt || t - posledni < 3000) return;
-        posledni = t; ozivit();
+        var r = box.getBoundingClientRect();
+        var videt = r.bottom > 0 && r.top < innerHeight && r.width > 0;
+        if (!videt || box.classList.contains('zive')) return;
+        ozivit();
       }
-      addEventListener('mousemove', obcas, { passive: true });
+      addEventListener('scroll', obcas, { passive: true });
       addEventListener('touchstart', obcas, { passive: true });
       // position and size from the panel (desktop)
       window.polohaZajice = function (p) {
