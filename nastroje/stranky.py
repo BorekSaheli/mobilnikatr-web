@@ -82,8 +82,8 @@ stranka('sluzby.html', 'Nabízené služby', 'Co pro vás uděláme', 'Nabízen�
   <div class="karty">
     <article class="karta"><img src="{FOTO}foto3.jpg" alt="Mobilní katr při pořezu">
       <div class="obsah"><h3>Pořez kulatiny mobilním katrem u zákazníka</h3><ul>
-        <li>délka kmene 13 m, po dohodě i delší</li>
-        <li>maximální průměr kmene 60 cm</li>
+        <li>délka kmene do 10 m</li>
+        <li>maximální průměr kmene 100 cm</li>
         <li>jakýkoliv sortiment včetně hranění</li>
         <li>zpracováváme i tvrdé dřevo</li>
         <li>doprava stroje na místo pořezu zdarma</li></ul></div></article>
@@ -113,9 +113,9 @@ stranka('technicke-info.html', 'Technické informace', 'Než přijedeme', 'Techn
   <h2>Parametry pořezu</h2>
   <p class="uvod">Co zvládneme nařezat přímo u vás.</p>
   <div class="parametry">
-    <div class="parametr"><b>13 m</b><span>délka kmene, po dohodě i delší</span></div>
-    <div class="parametr"><b>60 cm</b><span>maximální průměr kmene</span></div>
-    <div class="parametr"><b>4 kWh</b><span>průměrná spotřeba na 1 m³ kulatiny (v hrubém stavu)</span></div>
+    <div class="parametr"><b>10 m</b><span>max. délka kmene</span></div>
+    <div class="parametr"><b>100 cm</b><span>maximální průměr kmene</span></div>
+    <div class="parametr"><b>1,5–2,5 kWh</b><span>průměrná spotřeba na 1 m³ kulatiny (v hrubém stavu)</span></div>
     <div class="parametr"><b>380 V</b><span>třífázová přípojka</span></div>
   </div>
 </div></section>
@@ -126,7 +126,7 @@ stranka('technicke-info.html', 'Technické informace', 'Než přijedeme', 'Techn
     <ul class="seznam">
       <li>přípojku třífázového proudu 380 V</li>
       <li>jistič 16 A s motorovou charakteristikou označený písmenem D, nebo jakýkoliv jistič 25 A</li>
-      <li>průměrná spotřeba stroje je 4 kWh na 1 m³ kulatiny (v hrubém stavu)</li>
+      <li>průměrná spotřeba stroje je 1,5–2,5 kWh na 1 m³ kulatiny (v hrubém stavu)</li>
     </ul>
   </div>
   <div>
