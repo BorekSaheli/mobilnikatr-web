@@ -131,7 +131,7 @@ rig.add(ground);
 // big bold italic name (Title-case word + CAPS word), small description underneath
 export const NAPISY = [
   { male: 'Wood-Mizer\u00ae',      velky: ['Double', 'HARD'],     popis: 'HIGH-ALLOY BANDSAW BLADES  \u00b7  10/30  \u00b7  1\u00bc\u2033 \u00d7 .042\u2033' },
-  { male: 'United Chlum',        velky: ['Mobiln\u00ed', 'KATR'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  OD ROKU 1999' },
+  { male: 'United Chlum',        velky: ['Mobiln\u00ed', 'KATR.cz'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  OD ROKU 1999' },
   { male: 'Zden\u011bk Novotn\u00fd', velky: ['Mobiln\u00ed', 'KATR'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  OD ROKU 1999  \u00b7  SV\u011aTL\u00c1 NAD S\u00c1ZAVOU' },
   { male: 'Mobiln\u00ed katr',      velky: ['Kvalita', 'ZARU\u010cENA'], popis: 'NESPOKOJENOST = PO\u0158EZ ZDARMA  \u00b7  OD ROKU 1999' },
   { male: 'Zden\u011bk Novotn\u00fd', velky: ['Poctiv\u00fd', '\u0158EZ'],  popis: 'P\u0158ESN\u011a  \u00b7  NA M\u00cdRU  \u00b7  P\u0158\u00cdMO U V\u00c1S' },

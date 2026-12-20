@@ -60,7 +60,7 @@ def stranka(soubor, titulek, mini, h1, perex, foto, obsah, skript=''):
   </div>
 </footer>
 <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
-<script type="module" src="pila3d.js?v=16"></script>
+<script type="module" src="pila3d.js?v=18"></script>
 {skript}
 </body>
 </html>
