@@ -139,3 +139,48 @@
     h.classList.add('videt');
   });
 })();
+
+// ---- videos: clips play muted while on screen, click opens a full-screen player with sound ----
+(function () {
+  var karty = [].slice.call(document.querySelectorAll('.video-karta'));
+  var okno = document.getElementById('video-okno');
+  if (!karty.length || !okno) return;
+  var klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hraj = function (v, ano) { if (ano) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); };
+  if (!klid && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (z) {
+      z.forEach(function (e) { hraj(e.target.querySelector('video'), e.isIntersecting && !okno.classList.contains('otevreno')); });
+    }, { threshold: 0.35 });
+    karty.forEach(function (k) { io.observe(k); });
+  }
+  var ov = okno.querySelector('video'), po = okno.querySelector('.popisek'), i = 0;
+  var ukaz = function (n) {
+    i = (n + karty.length) % karty.length;
+    var k = karty[i], src = k.querySelector('source').getAttribute('src');
+    ov.poster = k.querySelector('video').getAttribute('poster');
+    ov.src = src; ov.muted = false;
+    po.innerHTML = '';
+    var b = document.createElement('strong'); b.textContent = k.querySelector('figcaption strong').textContent; po.appendChild(b);
+    var s = document.createElement('span'); s.textContent = (i + 1) + ' / ' + karty.length; po.appendChild(s);
+    okno.classList.add('otevreno');
+    karty.forEach(function (x) { x.querySelector('video').pause(); });
+    var p = ov.play(); if (p && p.catch) p.catch(function () {});
+  };
+  var zavri = function () {
+    ov.pause(); ov.removeAttribute('src'); ov.load(); okno.classList.remove('otevreno');
+    if (!klid) karty.forEach(function (k) { var r = k.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hraj(k.querySelector('video'), true); });
+    var t = karty[i].querySelector('.vk-play'); if (t) t.focus({ preventScroll: true });
+  };
+  karty.forEach(function (k, n) { k.addEventListener('click', function () { ukaz(n); }); });
+  okno.querySelector('.zavrit').onclick = function (e) { e.stopPropagation(); zavri(); };
+  okno.querySelector('.predchozi').onclick = function (e) { e.stopPropagation(); ukaz(i - 1); };
+  okno.querySelector('.dalsi').onclick = function (e) { e.stopPropagation(); ukaz(i + 1); };
+  okno.addEventListener('click', function (e) { if (e.target === okno) zavri(); });
+  ov.addEventListener('ended', function () { ukaz(i + 1); });
+  addEventListener('keydown', function (e) {
+    if (!okno.classList.contains('otevreno')) return;
+    if (e.key === 'Escape') zavri();
+    else if (e.key === 'ArrowRight') ukaz(i + 1);
+    else if (e.key === 'ArrowLeft') ukaz(i - 1);
+  });
+})();

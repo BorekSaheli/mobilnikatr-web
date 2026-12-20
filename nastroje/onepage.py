@@ -6,7 +6,24 @@ F = OUT + 'nahled-5-velka-3d-pila.html'
 FOTO = 'https://mobilnikatr.cz/images/'
 TEL = '<a href="tel:+420777683851">777 683 851</a>'
 MENU = [('#sluzby', 'Služby'), ('#cenik', 'Ceník'), ('#info', 'Technické info'), ('#galerie', 'Fotogalerie'),
-        ('#poptavka', 'Poptávka'), ('#kontakt', 'Kontakt')]
+        ('#videa', 'Videa'), ('#poptavka', 'Poptávka'), ('#kontakt', 'Kontakt')]
+# videos of our work (taken from the business's Google Maps profile), web copies in videa/
+VIDEA = [  # file, orientation class, title, description, length
+    ('stepkovani', 'siroke hlavni', 'Výroba energetické štěpky', 'Traktor s hydraulickou rukou podává větve rovnou do štěpkovače.', '0:21'),
+    ('rez-kmene', 'vysoke', 'Řez kulatiny', 'Pásová pila projíždí kmenem a odřezává jedno prkno za druhým.', '0:17'),
+    ('kmen-na-katru', 'siroke', 'Kmen připravený k řezu', 'Kulatina upnutá na loži katru přímo u zákazníka.', '0:13'),
+    ('ovladani', 'siroke', 'Přesné nastavení rozměru', 'Tloušťku řeziva nastavujeme na ovládacím panelu.', '0:17'),
+]
+VID_V = '1'
+def video_karta(n, v):
+    f, tr, nazev, popis, delka = v
+    return (f'<figure class="video-karta {tr}" data-i="{n}">'
+            f'<video muted loop playsinline preload="none" poster="videa/{f}.jpg?v={VID_V}" aria-label="{nazev}">'
+            f'<source src="videa/{f}.mp4?v={VID_V}" type="video/mp4"></video>'
+            f'<button class="vk-play" type="button" aria-label="Přehrát video {nazev} se zvukem"><span>▶</span></button>'
+            f'<figcaption><strong>{nazev}</strong><span class="vk-popis">{popis}</span></figcaption>'
+            f'<span class="vk-delka">{delka}</span></figure>')
+
 fotky = ['foto9.jpg', 'foto2.jpg', 'foto1.jpg', 'foto4.jpg', 'foto5.jpg', 'foto6.jpg', 'foto7.jpg', 'foto8.jpg', 'foto10.jpg', 'foto11.jpg']
 
 menu_html = ''.join(f'<a href="{h}">{t}</a>' for h, t in MENU)
@@ -121,6 +138,13 @@ obsah = f'''<!-- OBSAH START -->
   <div class="owrap"><p class="pozn pas-pocitadlo" id="pas-pocitadlo" style="margin:12px 0 0">1 / {len(fotky)} · posouvejte do stran</p>
 </div></section>
 
+<section class="sekce videa-pas" id="videa"><div class="owrap">
+  <p class="nadpis-mini">Jak pracujeme</p>
+  <h2>Videa z pořezu</h2>
+  <p class="uvod">Krátké ukázky přímo od zákazníků. Klikněte na video a pusťte si ho přes celou obrazovku i se zvukem.</p>
+  <div class="videa-mrizka">{''.join(video_karta(n, v) for n, v in enumerate(VIDEA))}</div>
+</div></section>
+
 <section class="sekce b2" id="poptavka"><div class="owrap">
   <p class="nadpis-mini">Nezávazná poptávka</p>
   <h2>Domluvit pořez</h2>
@@ -185,6 +209,11 @@ obsah = f'''<!-- OBSAH START -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografie">
   <img alt=""><button class="zavrit" aria-label="Zavřít">×</button>
   <button class="predchozi" aria-label="Předchozí">‹</button><button class="dalsi" aria-label="Další">›</button>
+  <div class="popisek"></div>
+</div>
+<div class="video-okno" id="video-okno" role="dialog" aria-modal="true" aria-label="Video">
+  <video controls playsinline></video><button class="zavrit" aria-label="Zavřít">×</button>
+  <button class="predchozi" aria-label="Předchozí video">‹</button><button class="dalsi" aria-label="Další video">›</button>
   <div class="popisek"></div>
 </div>
 <!-- OBSAH KONEC -->'''
