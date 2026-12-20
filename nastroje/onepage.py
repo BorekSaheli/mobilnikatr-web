@@ -14,7 +14,7 @@ VIDEA = [  # file, orientation class, title, description, length
     ('kmen-na-katru', 'siroke', 'Kmen připravený k řezu', 'Kulatina upnutá na loži katru přímo u zákazníka.', '0:13'),
     ('ovladani', 'siroke', 'Přesné nastavení rozměru', 'Tloušťku řeziva nastavujeme na ovládacím panelu.', '0:17'),
 ]
-VID_V = '1'
+VID_V = '2'
 def video_karta(n, v):
     f, tr, nazev, popis, delka = v
     return (f'<figure class="video-karta {tr}" data-i="{n}">'
