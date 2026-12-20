@@ -78,7 +78,7 @@ obsah = f'''<!-- OBSAH START -->
   <div class="dve">
     <div class="cena">
       <b>Ceník pořezu kulatiny</b>
-      <div class="velka">od <span class="doplnit">___</span> Kč/m³</div>
+      <div class="velka">od 1&nbsp;000 Kč/m³</div>
       <ul class="seznam">
         <li>poskytujeme věrnostní slevy na opakovaný pořez</li>
         <li>doprava stroje na místo pořezu je zdarma</li>
