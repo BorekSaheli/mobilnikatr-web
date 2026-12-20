@@ -140,3 +140,19 @@ footer img { height:46px; margin-bottom:10px; }
   footer .wrap { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { .galerie img { transition:none; } }
+/* GDPR page: headings and the overview table */
+.pravni h2 { font-size:21px; margin:30px 0 10px; color:#1f2a1c; } .pravni h2:first-of-type { margin-top:18px; }
+.pravni .tabulka { overflow-x:auto; margin:8px 0 14px; }
+.pravni table { border-collapse:collapse; width:100%; font-size:15px; min-width:640px; }
+.pravni th, .pravni td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid #e4ddd2; }
+.pravni th { background:#f2efe8; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:#5d625a; }
+form.poptavka .souhlas-info { font-size:14px; color:#6b6f68; margin:0; }
+@media (max-width:700px) {
+  .pravni .tabulka { overflow:visible; }
+  .pravni table { min-width:0; font-size:15px; }
+  .pravni thead { display:none; }
+  .pravni table, .pravni tbody, .pravni tr, .pravni td { display:block; width:auto; }
+  .pravni tr { border:1px solid #e4ddd2; border-radius:10px; padding:4px 14px 8px; margin-bottom:12px; background:#fbfaf7; }
+  .pravni td { border:0; padding:6px 0; }
+  .pravni td::before { content:attr(data-l); display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#8a8f86; font-weight:700; }
+}

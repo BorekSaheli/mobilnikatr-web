@@ -157,7 +157,7 @@ obsah = f'''<!-- OBSAH START -->
       <label><span>Nejzazší termín pořezu</span><input name="termin"></label>
       <label class="cela"><span>Dotaz / poznámka</span><textarea name="poznamka" rows="5"></textarea></label>
       <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="cela souhlas"><input type="checkbox" name="gdpr" required> <span>Seznámil(a) jsem se se zásadami <a href="gdpr.html">ochrany osobních údajů</a>.</span></label>
+      <p class="cela souhlas-info">Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Podrobnosti najdete v <a href="gdpr.html">zásadách ochrany osobních údajů</a>.</p>
       <div class="cela"><button class="obtn" type="submit">Odeslat poptávku</button> <span class="pozn" style="white-space:nowrap">&nbsp; <span class="povinne">*</span> povinný údaj</span></div>
       <div class="hlaska" id="hlaska" role="status"></div>
     </form>
@@ -189,7 +189,7 @@ obsah = f'''<!-- OBSAH START -->
       <li><b>Podnikatel:</b> Zdeněk Novotný</li>
       <li><b>IČ:</b> 45951438</li>
       <li><b>Místo podnikání:</b> Čapkova 487, 582 91 Světlá nad Sázavou</li>
-      <li><b>Kam jezdíme:</b> <span class="doplnit">doplnit: např. Vysočina do 50 km, po dohodě dál</span></li>
+      <li><b>Kam jezdíme:</b> celá Česká republika, po dohodě kamkoliv</li>
       <li><b>GDPR:</b> <a href="gdpr.html">prohlášení o ochraně osobních údajů</a></li>
     </ul>
     <div><a class="obtn" href="https://mapy.cz/zakladni?source=coor&amp;id=15.40822%2C49.67119&amp;x=15.40822&amp;y=49.67119&amp;z=16" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>

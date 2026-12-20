@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poptávkový formulář | Mobilní katr – Zdeněk Novotný</title>
-<link rel="stylesheet" href="styl.css?v=2">
+<link rel="stylesheet" href="styl.css?v=4">
 </head>
 <body>
 <header class="hero">
@@ -34,7 +34,7 @@
     <label><span>Nejzazší termín pořezu</span><input name="termin"></label>
     <label class="cela"><span>Dotaz / poznámka</span><textarea name="poznamka" rows="5"></textarea></label>
     <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="cela souhlas"><input type="checkbox" name="gdpr" required> <span>Seznámil(a) jsem se se zásadami <a href="gdpr.html">ochrany osobních údajů</a>.</span></label>
+    <p class="cela souhlas-info">Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Podrobnosti najdete v <a href="gdpr.html">zásadách ochrany osobních údajů</a>.</p>
     <div class="cela"><button class="btn" type="submit">Odeslat poptávku</button> <span class="pozn" style="white-space:nowrap">&nbsp; <span class="povinne">*</span> povinný údaj</span></div>
     <div class="hlaska" id="hlaska" role="status"></div>
   </form>
@@ -79,8 +79,8 @@
     e.preventDefault();
     var f = e.target, h = document.getElementById('hlaska');
     if (f.web.value) return;                       // honeypot filled = bot
-    if (!f.jmeno.value.trim() || !f.telefon.value.trim() || !f.gdpr.checked) {
-      h.textContent = 'Vyplňte prosím jméno, telefon a potvrďte seznámení se zásadami ochrany osobních údajů.';
+    if (!f.jmeno.value.trim() || !f.telefon.value.trim()) {
+      h.textContent = 'Vyplňte prosím jméno a telefon.';
     } else {
       h.textContent = 'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.';
     }

@@ -133,8 +133,8 @@
     e.preventDefault();
     var h = document.getElementById('hlaska');
     if (f.web.value) return;                                   // honeypot filled = bot
-    h.textContent = (!f.jmeno.value.trim() || !f.telefon.value.trim() || !f.gdpr.checked)
-      ? 'Vyplňte prosím jméno, telefon a potvrďte seznámení se zásadami ochrany osobních údajů.'
+    h.textContent = (!f.jmeno.value.trim() || !f.telefon.value.trim())
+      ? 'Vyplňte prosím jméno a telefon.'
       : 'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.';
     h.classList.add('videt');
   });
