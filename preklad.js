@@ -41,7 +41,7 @@
     // prices
     'Kolik to stojí': 'Chi phí bao nhiêu',
     'Férové ceny, věrnostní slevy a doprava stroje zdarma.': 'Giá công bằng, giảm giá cho khách quen và miễn phí vận chuyển máy.',
-    'Ceník pořezu kulatiny': 'Bảng giá xẻ gỗ tròn', 'od 1 000 Kč/m³': 'từ 1 000 Kč/m³',
+    'Ceník pořezu kulatiny': 'Bảng giá xẻ gỗ tròn', 'od 1 100 Kč/m³': 'từ 1\u00a0100 Kč/m³',
     'poskytujeme věrnostní slevy na opakovaný pořez': 'giảm giá cho khách hàng xẻ gỗ nhiều lần',
     'doprava stroje na místo pořezu je zdarma': 'vận chuyển máy đến nơi xẻ miễn phí',
     'pro aktuální ceník volejte, prosím,': 'để biết giá hiện tại, vui lòng gọi',
