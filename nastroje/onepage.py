@@ -140,8 +140,7 @@ obsah = f'''<!-- OBSAH START -->
 
 <section class="sekce videa-pas" id="videa"><div class="owrap">
   <p class="nadpis-mini">Jak pracujeme</p>
-  <h2>Videa z pořezu</h2>
-  <p class="uvod">Krátké ukázky přímo od zákazníků. Klikněte na video a pusťte si ho přes celou obrazovku i se zvukem.</p>
+  <h2 class="videa-nadpis">Videa</h2>
   <div class="videa-mrizka">{''.join(video_karta(n, v) for n, v in enumerate(VIDEA))}</div>
 </div></section>
 

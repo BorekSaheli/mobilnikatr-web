@@ -305,3 +305,4 @@ html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu .logo-tmave { display
 /* seven menu items: keep each label on one line, tighten spacing on mid-size screens */
 .op-menu nav a { white-space:nowrap; }
 @media (min-width:901px) and (max-width:1180px) { .op-menu nav { gap:clamp(10px,1.4vw,22px); font-size:clamp(14px,1.45vw,17px); } .op-menu .tel { padding:8px 11px; } }
+.op .videa-pas .videa-nadpis { margin-bottom:26px; }
