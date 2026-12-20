@@ -190,6 +190,17 @@
       }
       box.addEventListener('pointerenter', ozivit);
       box.addEventListener('click', ozivit);
+      // also when the mouse moves anywhere on the page, or a finger touches the screen –
+      // only while the tree is on screen, and at most once every 3 s so it stays a small surprise
+      var videt = false, posledni = 0;
+      new IntersectionObserver(function (e) { videt = e[0].isIntersecting; }).observe(box);
+      function obcas() {
+        var t = Date.now();
+        if (!videt || t - posledni < 3000) return;
+        posledni = t; ozivit();
+      }
+      addEventListener('mousemove', obcas, { passive: true });
+      addEventListener('touchstart', obcas, { passive: true });
       // position and size from the panel (desktop)
       window.polohaZajice = function (p) {
         p = p || JSON.parse(localStorage.getItem('mobilnikatr-zajic-poloha') || '{"velikost":11.5,"dole":-0.8,"vpravo":6}');
