@@ -1,0 +1,249 @@
+/* Content sections of the one-page site (below the hero), scoped under .op.
+   Colours come from variables so the whole page can switch between background themes. */
+html { scroll-behavior:smooth; }
+:root, [data-tema="svetly"] {
+  --op-bg1:#f6f4ef; --op-bg2:#ffffff; --op-karta:#ffffff; --op-text:#222; --op-text2:#5d625a; --op-nadpis:#1f2a1c;
+  --op-cara:#e4ddd2; --op-pole:#fdfcfa; --op-dlazdice:#1f2a1c; --op-stin:0 10px 30px rgba(31,42,28,.08); --op-odkaz:#c4561a;
+}
+[data-tema="tlumeny"] {
+  --op-bg1:#d8d2c3; --op-bg2:#e2dccd; --op-karta:#ece6da; --op-text:#24261f; --op-text2:#4f5348; --op-nadpis:#1f2a1c;
+  --op-cara:#c2b9a6; --op-pole:#f3efe6; --op-dlazdice:#1f2a1c; --op-stin:0 8px 24px rgba(31,42,28,.12); --op-odkaz:#a8460f;
+}
+[data-tema="sero"] {
+  --op-bg1:#3a4636; --op-bg2:#414e3c; --op-karta:#4a5845; --op-text:#eef1ea; --op-text2:#cbd3c5; --op-nadpis:#ffffff;
+  --op-cara:#5a6a53; --op-pole:#333e30; --op-dlazdice:#2a3527; --op-stin:0 10px 30px rgba(0,0,0,.25); --op-odkaz:#f0a060;
+}
+[data-tema="lesni"] {
+  --op-bg1:#1f2a1c; --op-bg2:#253122; --op-karta:#2e3c2a; --op-text:#e8ece4; --op-text2:#b3bdae; --op-nadpis:#ffffff;
+  --op-cara:#3c4c37; --op-pole:#1a2318; --op-dlazdice:#36472f; --op-stin:0 10px 30px rgba(0,0,0,.3); --op-odkaz:#f0a060;
+}
+[data-tema="grafit"] {
+  --op-bg1:#1e201e; --op-bg2:#252826; --op-karta:#2e322f; --op-text:#e9e9e6; --op-text2:#a9ada6; --op-nadpis:#ffffff;
+  --op-cara:#3b3f3c; --op-pole:#181a18; --op-dlazdice:#363b37; --op-stin:0 10px 30px rgba(0,0,0,.35); --op-odkaz:#f0a060;
+}
+[data-tema="drevo"] {
+  --op-bg1:#2b2119; --op-bg2:#33281e; --op-karta:#3d3024; --op-text:#f1e9de; --op-text2:#c9b9a5; --op-nadpis:#ffffff;
+  --op-cara:#4d3c2c; --op-pole:#231b14; --op-dlazdice:#4a3a2a; --op-stin:0 10px 30px rgba(0,0,0,.35); --op-odkaz:#f0a060;
+}
+
+.op { color:var(--op-text); line-height:1.6; }
+.op .owrap { max-width:1120px; margin:0 auto; padding:0 5vw; }
+@media (min-width:1300px) { .op .owrap { padding:0 20px; } }
+.op .sekce { padding:64px 0; background:var(--op-bg1); scroll-margin-top:64px; }
+.op .sekce.b2 { background:var(--op-bg2); }
+.op h2 { font-size:clamp(26px,2.8vw,36px); line-height:1.15; margin:0 0 8px; color:var(--op-nadpis); }
+.op h3 { color:var(--op-nadpis); }
+.op .nadpis-mini { text-transform:uppercase; letter-spacing:.16em; font-size:13px; font-weight:700; color:var(--op-odkaz); margin:0 0 8px; }
+.op .uvod { color:var(--op-text2); margin:0 0 28px; max-width:680px; font-size:17px; }
+.op a { color:var(--op-odkaz); }
+.op .karty { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+.op .karta { background:var(--op-karta); border-radius:12px; overflow:hidden; box-shadow:var(--op-stin); display:flex; flex-direction:column; }
+.op .karta img { width:100%; height:200px; object-fit:cover; display:block; }
+.op .karta .obsah { padding:20px 22px 24px; border-top:4px solid #e8873a; flex:1; }
+.op .karta h3 { margin:0 0 10px; font-size:20px; }
+.op .karta ul, .op .seznam { margin:0; padding:0; list-style:none; }
+.op .karta li, .op .seznam li { position:relative; padding-left:26px; margin-bottom:8px; }
+.op .karta li::before, .op .seznam li::before { content:""; position:absolute; left:2px; top:.55em; width:12px; height:8px;
+  border-left:3px solid #e8873a; border-bottom:3px solid #e8873a; transform:rotate(-45deg); }
+.op .chips { display:flex; flex-wrap:wrap; gap:10px; }
+.op .chips span { background:var(--op-karta); border:1px solid var(--op-cara); border-radius:8px; padding:10px 16px; font-weight:600; }
+.op .dve { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.op .parametry { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.op .parametr { background:var(--op-dlazdice); color:#fff; border-radius:12px; padding:22px; }
+.op .parametr b { display:block; font-size:30px; color:#e8873a; line-height:1.1; }
+.op .parametr span { color:#cfd6cb; font-size:15px; }
+.op .cena { background:var(--op-karta); border:2px solid #e8873a; border-radius:12px; padding:26px; }
+.op .cena .velka { font-size:34px; font-weight:800; color:#e8873a; margin:4px 0 12px; line-height:1.15; }
+.op .doplnit { background:#fff3a8; border-bottom:2px dashed #d4a800; padding:0 6px; color:#6b5500; font-weight:700; }
+.op ol.kroky { margin:0; padding:0; list-style:none; counter-reset:k; }
+.op ol.kroky li { counter-increment:k; position:relative; padding:0 0 14px 46px; }
+.op ol.kroky li::before { content:counter(k); position:absolute; left:0; top:-2px; width:32px; height:32px; border-radius:50%;
+  background:var(--op-dlazdice); color:#8fd27a; font-weight:800; display:grid; place-items:center; }
+.op .pozn { font-size:14px; color:var(--op-text2); }
+.op .obtn { display:inline-block; background:#e8873a; color:#fff; text-decoration:none; padding:13px 22px; border-radius:6px; font-weight:700; border:0; font-size:16px; cursor:pointer; }
+.op .obtn:hover { background:#d9772b; }
+.op .obtn.obrys { background:transparent; border:2px solid currentColor; padding:11px 20px; color:var(--op-nadpis); }
+.op .duvody { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.op .duvody div { background:var(--op-karta); border-radius:10px; padding:18px; border-top:3px solid #e8873a; box-shadow:var(--op-stin); }
+.op .duvody b { display:block; margin-bottom:4px; color:var(--op-nadpis); }
+.op .duvody span { font-size:14px; color:var(--op-text2); }
+
+/* form */
+.op form.poptavka { background:var(--op-karta); border-radius:12px; padding:28px; box-shadow:var(--op-stin); display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; }
+.op form.poptavka label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:15px; color:var(--op-nadpis); }
+.op form.poptavka label.cela, .op form.poptavka .cela { grid-column:1 / -1; }
+.op form.poptavka input, .op form.poptavka textarea { font:inherit; font-weight:400; padding:11px 12px; border:1px solid var(--op-cara); border-radius:8px; background:var(--op-pole); color:var(--op-text); }
+.op form.poptavka input:focus, .op form.poptavka textarea:focus { outline:2px solid #e8873a; border-color:transparent; }
+.op form.poptavka .souhlas { flex-direction:row; align-items:flex-start; gap:10px; font-weight:400; color:var(--op-text2); }
+.op form.poptavka .souhlas input { margin-top:5px; }
+.op .povinne { color:#e8873a; }
+.op form.poptavka .jednotka { display:flex; align-items:center; gap:8px; }
+.op form.poptavka .jednotka input { flex:1; }
+.op .hp { position:absolute; left:-9999px; }
+.op .hlaska { grid-column:1 / -1; background:rgba(143,210,122,.18); border-left:4px solid #8fd27a; padding:12px 14px; border-radius:6px; display:none; }
+.op .hlaska.videt { display:block; }
+
+/* contact */
+.op .kontakt-karty { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:34px; }
+.op .kontakt-karty .obsah { border-top-color:#8fd27a !important; }
+.op .velky { font-size:22px; font-weight:800; color:var(--op-nadpis); text-decoration:none; }
+.op .velky:hover { color:#e8873a; }
+
+/* gallery + lightbox */
+.op .galerie { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+.op .galerie button { padding:0; border:0; background:none; cursor:zoom-in; border-radius:10px; overflow:hidden; aspect-ratio:4/3; }
+.op .galerie img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+.op .galerie button:hover img { transform:scale(1.05); }
+.lightbox { position:fixed; inset:0; background:rgba(10,14,9,.94); display:none; align-items:center; justify-content:center; z-index:200; }
+.lightbox.otevreno { display:flex; }
+.lightbox img { max-width:92vw; max-height:84vh; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox button { position:absolute; background:rgba(255,255,255,.12); color:#fff; border:0; width:52px; height:52px; border-radius:50%; font-size:26px; cursor:pointer; }
+.lightbox .zavrit { top:18px; right:18px; } .lightbox .predchozi { left:18px; top:50%; transform:translateY(-50%); } .lightbox .dalsi { right:18px; top:50%; transform:translateY(-50%); }
+.lightbox .popisek { position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#cfd6cb; font-size:14px; }
+
+/* footer */
+.op-pata { background:#141a12; color:#cfd6cb; padding:40px 0 30px; font-size:15px; }
+.op-pata .owrap { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:30px; max-width:1120px; margin:0 auto; padding:0 5vw; }
+.op-pata h4 { color:#fff; margin:0 0 10px; font-size:15px; text-transform:uppercase; letter-spacing:.1em; }
+.op-pata a { color:inherit; text-decoration:none; } .op-pata a:hover { color:#e8873a; }
+.op-pata .male { grid-column:1 / -1; border-top:1px solid rgba(255,255,255,.1); padding-top:18px; font-size:13px; color:#8d978a; }
+.op-pata img { height:46px; margin-bottom:10px; }
+.op-pata ul { list-style:none; margin:0; padding:0; }
+
+/* sticky menu that appears after the hero */
+.op-menu { position:fixed; top:0; left:0; right:0; z-index:60; background:rgba(20,26,18,.96); backdrop-filter:blur(6px);
+  transform:translateY(-100%); transition:transform .3s; box-shadow:0 4px 18px rgba(0,0,0,.3); }
+.op-menu.videt { transform:none; }
+.op-menu .owrap { display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px; max-width:1180px; margin:0 auto; padding:0 5vw; }
+.op-menu img { height:36px; display:block; }
+.op-menu nav { display:flex; gap:22px; font-size:17px; }   /* bigger letters, bar height unchanged */
+.op-menu nav a { color:#e8ece4; text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; }
+.op-menu nav a.aktivni { color:#8fd27a; border-bottom-color:#8fd27a; }
+.op-menu .tel { background:#e8873a; color:#fff; text-decoration:none; font-weight:700; padding:8px 14px; border-radius:6px; white-space:nowrap; }
+
+@media (max-width:900px) {
+  .op .dve { grid-template-columns:1fr; }
+  .op .duvody { grid-template-columns:1fr 1fr; }
+  .op form.poptavka { grid-template-columns:1fr; padding:20px; }
+  .op-pata .owrap { grid-template-columns:1fr; }
+  .op-menu .owrap { height:auto; padding:8px 4vw; flex-wrap:wrap; gap:6px 12px; }
+  .op-menu img { height:28px; }
+  .op-menu nav { gap:4px 14px; font-size:14px; flex-wrap:wrap; order:3; width:100%; }
+  .op-menu .tel { padding:6px 10px; font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .op .galerie img { transition:none; } }
+
+/* gallery as a strip of full-size photos, scrolled sideways (no clicking) */
+.op .pas-fotek-obal { position:relative; }
+.op .pas-fotek { position:relative; display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  padding:4px max(5vw, calc((100vw - 1080px) / 2)); scrollbar-width:thin; overscroll-behavior-x:contain; }
+.op .pas-fotek:focus-visible { outline:2px solid #e8873a; outline-offset:4px; }
+.op .pas-fotek figure { margin:0; flex:none; scroll-snap-align:center; }
+.op .pas-fotek img { display:block; height:min(70vh, 640px); width:auto; max-width:none; border-radius:10px; box-shadow:var(--op-stin); }   /* natural shape: no crop, no stretch */
+.op .pas-sipka { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:52px; height:52px; border-radius:50%; border:0;
+  background:rgba(20,26,18,.75); color:#fff; font-size:30px; line-height:1; cursor:pointer; }
+.op .pas-sipka:hover { background:#e8873a; }
+.op .pas-sipka.vlevo { left:16px; } .op .pas-sipka.vpravo { right:16px; }
+@media (max-width:900px) {
+  .op .pas-fotek { gap:10px; padding:4px 5vw; }
+  .op .pas-fotek { align-items:center; }
+  .op .pas-fotek img { height:auto; width:auto; max-width:86vw; max-height:62vh; }   /* whole photo fits the phone, no crop */
+  .op .pas-sipka { width:40px; height:40px; font-size:24px; }
+  .op .pas-sipka.vlevo { left:6px; } .op .pas-sipka.vpravo { right:6px; }
+}
+
+/* gallery: big photos one under another – just keep scrolling down */
+.op .fotky-pod-sebou { display:flex; flex-direction:column; gap:18px; }
+.op .fotky-pod-sebou figure { margin:0; }
+.op .fotky-pod-sebou img { display:block; width:auto; max-width:100%; height:auto; max-height:85vh; margin:0 auto; border-radius:12px; box-shadow:var(--op-stin); }   /* never cropped: portrait photos show whole */
+@media (max-width:900px) { .op .fotky-pod-sebou { gap:12px; } .op .fotky-pod-sebou img { border-radius:8px; } }
+
+/* ---------- top menu styles (chosen in the panel; data-menu on <html>) ----------
+   cerne   – black letters in the photo + a second bar after scrolling (original)
+   lista   – one dark bar, fixed at the top from the start
+   sklo    – one bar of frosted glass over the photo, turns solid when scrolling
+   pilulka – one floating dark capsule, fixed at the top
+   svetla  – one light bar with dark letters                                     */
+:is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .hero .top { visibility:hidden; }
+:is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .op-menu { transform:none; }
+.op-menu .logo-tmave { display:none; }
+/* while the big logo of the hero is on screen, the bar does not repeat it */
+:is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .op-menu .owrap > a:first-child { transition:opacity .3s; }
+:is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .op-menu.nahore .owrap > a:first-child { opacity:0; pointer-events:none; }
+[data-menu="sklo"] .op-menu.nahore { background:rgba(20,26,18,.32); backdrop-filter:blur(10px) saturate(1.2); -webkit-backdrop-filter:blur(10px) saturate(1.2); box-shadow:none; }
+[data-menu="pilulka"] .op-menu { background:none; box-shadow:none; backdrop-filter:none; pointer-events:none; }
+[data-menu="pilulka"] .op-menu .owrap { pointer-events:auto; background:rgba(20,26,18,.88); border-radius:40px; margin:12px auto 0; height:54px;
+  max-width:1100px; box-shadow:0 6px 20px rgba(0,0,0,.35); padding:0 10px 0 22px; }
+[data-menu="svetla"] .op-menu { background:rgba(250,248,243,.93); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 2px 14px rgba(0,0,0,.18); }
+[data-menu="svetla"] .op-menu nav a { color:#1f2a1c; font-weight:600; }
+[data-menu="svetla"] .op-menu nav a.aktivni { color:#c4561a; border-bottom-color:#c4561a; }
+[data-menu="svetla"] .op-menu .logo-svetle { display:none; }
+[data-menu="svetla"] .op-menu .logo-tmave { display:block; }
+@media (max-width:900px) {
+  [data-menu="pilulka"] .op-menu .owrap { border-radius:18px; margin:8px 8px 0; height:auto; padding:8px 12px; }
+  /* one fixed bar on the phone: start the hero content below it */
+  :is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .hero .top { display:none; }
+  :is([data-menu="lista"],[data-menu="sklo"],[data-menu="pilulka"],[data-menu="svetla"],[data-menu="lehka"]) .hero-over { padding-top:var(--vyska-listy, 118px) !important; }
+}
+
+/* ---------- more top-menu styles: the menu stays in the photo (bar appears only after scrolling) ----------
+   tlacitka – every item is a small see-through capsule
+   auto     – letters invert against what is under them (light over the forest, dark over the sky)
+   vpravo   – a vertical list at the top right, over the calm sky
+   skryte   – hidden behind one "Menu" button                                                    */
+.hero .menu-tlacitko { display:none; }
+[data-menu="tlacitka"] .hero .top nav { gap:8px; }
+[data-menu="tlacitka"] .hero .top nav a { color:#fff !important; text-shadow:none !important; font-weight:600; padding:7px 15px; border-radius:20px;
+  background:rgba(20,26,18,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.18); }
+[data-menu="tlacitka"] .hero .top nav a:hover { background:#e8873a; }
+[data-menu="auto"] .hero-over { z-index:auto !important; }
+[data-menu="auto"] .hero .top nav a { color:#fff !important; text-shadow:none !important; mix-blend-mode:difference; font-weight:800; }
+@media (min-width:901px) {
+  [data-menu="vpravo"] .hero .top { justify-content:flex-end; }
+  [data-menu="vpravo"] .hero .top nav { flex-direction:column; align-items:flex-end; gap:2px; font-size:16px; }
+  [data-menu="vpravo"] .hero .top nav a { color:#141a12 !important; font-weight:800; }
+}
+[data-menu="skryte"] .hero .top nav { display:none !important; }
+[data-menu="skryte"] .hero .menu-tlacitko { display:inline-flex; align-items:center; gap:8px; background:rgba(20,26,18,.78); color:#fff; border:1px solid rgba(255,255,255,.2);
+  border-radius:24px; padding:10px 18px; font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; cursor:pointer; backdrop-filter:blur(6px); }
+[data-menu="skryte"] .hero .menu-tlacitko:hover { background:#e8873a; }
+[data-menu="skryte"] .hero .top { position:relative; justify-content:flex-end; }
+[data-menu="skryte"] .hero .top.otevreno nav { display:flex !important; flex-direction:column; position:absolute; right:0; top:100%; margin-top:8px; z-index:5;
+  background:rgba(20,26,18,.96); padding:14px 22px; border-radius:12px; gap:10px; box-shadow:0 12px 30px rgba(0,0,0,.4); }
+[data-menu="skryte"] .hero .top.otevreno nav a { color:#fff !important; text-shadow:none !important; font-size:16px; }
+@media (max-width:900px) { [data-menu="skryte"] .hero .top { justify-content:flex-start; } [data-menu="skryte"] .hero .top.otevreno nav { left:0; right:auto; } }
+
+/* light bar (style 5) sits ABOVE the photo: the page starts below it, nothing is covered */
+html[data-menu="svetla"] body { padding-top:var(--lista-h, 60px); }
+html[data-menu="svetla"] .op-menu.nahore .owrap > a:first-child { opacity:1; pointer-events:auto; }
+@media (max-width:900px) { html[data-menu="svetla"] .hero-over { padding-top:26px !important; } }
+
+/* style 10: bar ABOVE the photo, only lightly darkened; darkness set by a slider (--lista-l = lightness) */
+html[data-menu="lehka"] body { padding-top:var(--lista-h, 60px); }
+html[data-menu="lehka"] .op-menu { background:hsl(var(--lista-hue, 105) 12% var(--lista-l, 62%) / .97); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 2px 14px rgba(0,0,0,.2); }
+html[data-menu="lehka"] .op-menu.nahore .owrap > a:first-child { opacity:1; pointer-events:auto; }
+html[data-menu="lehka"][data-lista-svetla] .op-menu nav a { color:#1f2a1c; font-weight:600; }
+html[data-menu="lehka"][data-lista-svetla] .op-menu nav a.aktivni { color:#a8460f; border-bottom-color:#a8460f; }
+html[data-menu="lehka"][data-lista-svetla] .op-menu .logo-svetle { display:none; }
+html[data-menu="lehka"][data-lista-svetla] .op-menu .logo-tmave { display:block; }
+html[data-menu="lehka"]:not([data-lista-svetla]) .op-menu nav a { color:#fff; font-weight:600; text-shadow:0 1px 2px rgba(0,0,0,.25); }
+@media (max-width:900px) { html[data-menu="lehka"] .hero-over { padding-top:26px !important; } }
+
+/* gallery layout chosen in the panel: carousel (default) or photos one under another */
+[data-galerie="pod"] .op .pas-fotek { flex-direction:column; align-items:center; overflow:visible; scroll-snap-type:none; padding:4px 5vw; gap:18px; }
+[data-galerie="pod"] .op .pas-fotek img { height:auto; width:auto; max-width:min(100%, 1080px); max-height:85vh; }
+[data-galerie="pod"] .op .pas-sipka, [data-galerie="pod"] .op .pas-pocitadlo { display:none; }
+
+
+/* own bar colour from the panel sliders – applies to every menu style */
+html[data-lista-vlastni] .op-menu { background:hsl(var(--lista-hue, 105) 14% var(--lista-l, 30%) / .97) !important; backdrop-filter:blur(8px); }
+html[data-lista-vlastni][data-menu="pilulka"] .op-menu { background:none !important; }
+html[data-lista-vlastni][data-menu="pilulka"] .op-menu .owrap { background:hsl(var(--lista-hue, 105) 14% var(--lista-l, 30%) / .92); }
+html[data-lista-vlastni][data-lista-svetla] .op-menu nav a { color:#1f2a1c !important; font-weight:600; }
+html[data-lista-vlastni][data-lista-svetla] .op-menu nav a.aktivni { color:#a8460f !important; border-bottom-color:#a8460f; }
+html[data-lista-vlastni][data-lista-svetla] .op-menu .logo-svetle { display:none; }
+html[data-lista-vlastni][data-lista-svetla] .op-menu .logo-tmave { display:block; }
+html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu nav a { color:#fff !important; }
+html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu nav a.aktivni { color:#8fd27a !important; border-bottom-color:#8fd27a; }
+html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu .logo-svetle { display:block; }
+html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu .logo-tmave { display:none; }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poptávkový formulář | Mobilní katr – Zdeněk Novotný</title>
+<link rel="stylesheet" href="styl.css?v=2">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-photo" src="https://mobilnikatr.cz/images/foto2.jpg" alt="">
+  <div class="hero-in">
+    <div class="lista">
+      <a class="znacka" href="nahled-5-velka-3d-pila.html"><img src="nazev-svetly.svg?v=1" alt="Mobilní katr – Zdeněk Novotný"></a>
+      <nav class="menu" aria-label="Hlavní menu"><a href="nahled-5-velka-3d-pila.html">Úvod</a><a href="nahled-5-velka-3d-pila.html#sluzby">Služby</a><a href="nahled-5-velka-3d-pila.html#cenik">Ceník</a><a href="nahled-5-velka-3d-pila.html#info">Technické info</a><a href="nahled-5-velka-3d-pila.html#galerie">Fotogalerie</a><a href="nahled-5-velka-3d-pila.html#poptavka">Poptávka</a><a href="nahled-5-velka-3d-pila.html#kontakt">Kontakt</a></nav>
+    </div>
+    <div class="titulek">
+      <p class="nadpis-mini">Nezávazná poptávka</p>
+      <h1>Domluvit pořez</h1>
+      <p>Vyplňte pár údajů a ozveme se vám na uvedené telefonní číslo.</p>
+    </div>
+  </div>
+  <div id="pila3d" data-vyska="12" data-posun="0" data-extra="4" data-zuby="16" aria-hidden="true"></div>
+</header>
+<div class="pas"></div>
+<main>
+
+<section class="sekce"><div class="wrap dve">
+  <form class="poptavka" id="poptavka" novalidate>
+    <label><span>Jméno / název firmy <span class="povinne">*</span></span><input name="jmeno" required autocomplete="name"></label>
+    <label><span>Telefonní číslo <span class="povinne">*</span></span><input name="telefon" type="tel" required autocomplete="tel"></label>
+    <label class="cela"><span>Místo pořezu (obec, okres)</span><input name="misto"></label>
+    <label><span>Přibližný objem kulatiny</span><span class="jednotka"><input name="objem" inputmode="decimal"> m³</span></label>
+    <label><span>Nejzazší termín pořezu</span><input name="termin"></label>
+    <label class="cela"><span>Dotaz / poznámka</span><textarea name="poznamka" rows="5"></textarea></label>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="cela souhlas"><input type="checkbox" name="gdpr" required> <span>Seznámil(a) jsem se se zásadami <a href="gdpr.html">ochrany osobních údajů</a>.</span></label>
+    <div class="cela"><button class="btn" type="submit">Odeslat poptávku</button> <span class="pozn" style="white-space:nowrap">&nbsp; <span class="povinne">*</span> povinný údaj</span></div>
+    <div class="hlaska" id="hlaska" role="status"></div>
+  </form>
+  <div>
+    <h2>Raději zavoláte?</h2>
+    <p class="uvod">Domluvíme se rovnou po telefonu.</p>
+    <p><a class="btn" href="tel:+420777683851">📞 777 683 851</a></p>
+    <p class="pozn">Po odeslání formuláře se vám ozveme na vámi uvedené telefonní číslo.</p>
+    <h2 style="margin-top:34px">Co se hodí uvést</h2>
+    <ul class="seznam">
+      <li>kolik je zhruba kulatiny a jak je dlouhá</li>
+      <li>jaké řezivo potřebujete (trámy, fošny, prkna…)</li>
+      <li>kde se bude řezat a jak je to místo přístupné</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="nazev-svetly.svg?v=1" alt="Mobilní katr – Zdeněk Novotný">
+      <div>Pořez kulatiny mobilním katrem, energetická štěpka a zpracování dřeva. Od roku 1999.</div>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      Mobil: <a href="tel:+420777683851">777 683 851</a><br>Telefon: <a href="tel:+420569452743">569 452 743</a><br>
+      <a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a><br>
+      Čapkova 487, 582 91 Světlá nad Sázavou
+    </div>
+    <div>
+      <h4>Stránky</h4>
+      <ul style="list-style:none;margin:0;padding:0"><li><a href="nahled-5-velka-3d-pila.html">Úvod</a></li><li><a href="nahled-5-velka-3d-pila.html#sluzby">Služby</a></li><li><a href="nahled-5-velka-3d-pila.html#cenik">Ceník</a></li><li><a href="nahled-5-velka-3d-pila.html#info">Technické info</a></li><li><a href="nahled-5-velka-3d-pila.html#galerie">Fotogalerie</a></li><li><a href="nahled-5-velka-3d-pila.html#poptavka">Poptávka</a></li><li><a href="nahled-5-velka-3d-pila.html#kontakt">Kontakt</a></li></ul>
+    </div>
+    <div class="male">Zdeněk Novotný · IČ 45951438 · <a href="gdpr.html">Ochrana osobních údajů (GDPR)</a></div>
+  </div>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="pila3d.js?v=16"></script>
+<script>
+  // preview only: nothing is sent anywhere yet (needs a server-side handler)
+  document.getElementById('poptavka').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, h = document.getElementById('hlaska');
+    if (f.web.value) return;                       // honeypot filled = bot
+    if (!f.jmeno.value.trim() || !f.telefon.value.trim() || !f.gdpr.checked) {
+      h.textContent = 'Vyplňte prosím jméno, telefon a potvrďte seznámení se zásadami ochrany osobních údajů.';
+    } else {
+      h.textContent = 'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.';
+    }
+    h.classList.add('videt');
+  });
+</script>
+</body>
+</html>

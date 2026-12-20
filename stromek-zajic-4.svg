@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Linková kresba smrku a zajíce">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#9fd48f" stroke-width="3.2">
+  <path d="M106 14 L84 54 L96 52 L70 96 L86 94 L54 144 L74 142 L38 188 L174 188 L138 142 L158 144 L126 94 L142 96 L116 52 L128 54 Z"/>
+  <path d="M106 188 L106 206"/>
+</g>
+<g class="zajic"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e8873a" stroke-width="3">
+  <path d="M152 166 C150 150 158 140 170 141 C182 142 188 152 186 162 C184 172 176 176 166 175"/>
+  <path class="ucho-vzpr" d="M155 146 C147 124 147 100 153 88 C158 80 164 86 164 98 C165 114 163 130 161 143"/>
+  <path class="ucho-sklop" d="M168 141 C171 127 178 118 189 116 C199 115 205 122 202 130 C199 135 193 133 189 129"/>
+  <path d="M182 160 l2 1"/>
+  <path d="M187 163 l12 -3 M187 166 l12 2"/>
+</g>
+<circle cx="172" cy="154" r="2.6" fill="#e8873a"/></g>
+</svg>

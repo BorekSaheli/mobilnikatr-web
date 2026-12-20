@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Stromek a vykukující zajíc">
+  <!-- soft ground shadow -->
+  <ellipse cx="108" cy="206" rx="78" ry="7" fill="#0f160d" opacity=".55"/>
+
+  <!-- hare peeking out from behind the tree (drawn first, so the tree overlaps it) -->
+  <g class="zajic">
+    <g class="ucho-vzpr">
+    <!-- upright ear -->
+    <path d="M150 140 C141 118 140 96 147 82 C153 72 161 78 162 92 C164 110 162 126 158 141 Z" fill="#cdbfa8"/>
+    <path d="M151 132 C146 115 146 99 150 89 C153 83 157 87 157 96 C158 110 157 122 155 133 Z" fill="#e7a59c"/>
+    </g>
+    <g class="ucho-sklop">
+    <!-- floppy ear: goes up, then folds over to the right -->
+    <path d="M164 142 C166 124 172 112 183 108 C196 104 205 112 203 122 C201 129 193 128 188 124 C182 120 177 126 174 143 Z" fill="#c2b39b"/>
+    <path d="M168 136 C171 124 176 116 184 113 C193 110 199 115 197 120 C195 124 190 122 186 119 C180 116 176 124 173 136 Z" fill="#e2a097"/>
+    </g>
+    <!-- head -->
+    <ellipse cx="163" cy="160" rx="21" ry="19" fill="#d8cbb4"/>
+    <ellipse cx="170" cy="166" rx="12" ry="9" fill="#e9dfcd"/>
+    <!-- eye with a small highlight -->
+    <ellipse cx="170" cy="153" rx="3.6" ry="4.2" fill="#1c1a17"/>
+    <circle cx="171.3" cy="151.6" r="1.2" fill="#fff"/>
+    <!-- nose and mouth -->
+    <path d="M181 161 c2 -1 4 0 4 2 c-1 2 -3 2 -4 1 z" fill="#d98a86"/>
+    <path d="M183 164 q-1 4 -5 4 M183 164 q1 4 4 4" stroke="#8a7a68" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <!-- whiskers -->
+    <g stroke="#f4efe6" stroke-width=".9" stroke-linecap="round" opacity=".85">
+      <path d="M186 163 l14 -3"/><path d="M186 165 l14 1"/><path d="M185 167 l12 5"/>
+    </g>
+  </g>
+
+  <!-- conifer: three layers, lit from the left -->
+  <g id="stromek">
+    <rect x="98" y="176" width="16" height="30" rx="2" fill="#5b3c22"/>
+    <rect x="98" y="176" width="7" height="30" rx="2" fill="#6e4a2b"/>
+    <!-- bottom layer -->
+    <path d="M106 92 L178 186 Q106 196 34 186 Z" fill="#2c6224"/>
+    <path d="M106 92 L106 192 Q70 191 34 186 Z" fill="#3a7d2e"/>
+    <!-- middle layer -->
+    <path d="M106 52 L163 140 Q106 150 49 140 Z" fill="#33702a"/>
+    <path d="M106 52 L106 146 Q78 145 49 140 Z" fill="#46913a"/>
+    <!-- top layer -->
+    <path d="M106 12 L147 92 Q106 101 65 92 Z" fill="#3b7f30"/>
+    <path d="M106 12 L106 97 Q86 96 65 92 Z" fill="#55a346"/>
+    <!-- a few light needles / highlights -->
+    <g stroke="#7cc266" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none">
+      <path d="M72 175 q10 -6 18 -4"/><path d="M62 132 q9 -6 17 -4"/><path d="M80 84 q7 -5 13 -3"/>
+    </g>
+  </g>
+
+  <!-- hare's paw resting on the edge of the tree (in front of it) -->
+  <ellipse cx="150" cy="181" rx="8" ry="5.5" fill="#d8cbb4"/>
+  <path d="M146 182 l0 3 M150 183 l0 3" stroke="#b5a68e" stroke-width="1" stroke-linecap="round"/>
+</svg>

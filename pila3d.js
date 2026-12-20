@@ -21,6 +21,7 @@ export const DEFAULTS = {     // the owner's chosen settings (fixed, same in eve
   vyska: 29,       // canvas height, vw
   posun: 0,        // blade height on the page, vw (+ up, - down)
   text: 4,         // headline block moved down, vw
+  napis: 1,        // text etched on the blade (index into NAPISY; 0 = Wood-Mizer)
 };
 const KEY = 'mobilnikatr-pila3d-v3';
 export const CFG = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}'));
@@ -126,29 +127,55 @@ ground.rotation.x = -Math.PI / 2;
 ground.position.set(0, -0.09, W / 2 - H - 0.55 + 200);   // edge hidden under the blade body
 rig.add(ground);
 
-// etched marking laid out like Wood-Mizer's blade print
-function etchTexture() {
+// etched marking, laid out like a blade maker's print: small line on top,
+// big bold italic name (Title-case word + CAPS word), small description underneath
+export const NAPISY = [
+  { male: 'Wood-Mizer\u00ae',      velky: ['Double', 'HARD'],     popis: 'HIGH-ALLOY BANDSAW BLADES  \u00b7  10/30  \u00b7  1\u00bc\u2033 \u00d7 .042\u2033' },
+  { male: 'United Chlum',        velky: ['Mobiln\u00ed', 'KATR'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  OD ROKU 1999' },
+  { male: 'Zden\u011bk Novotn\u00fd', velky: ['Mobiln\u00ed', 'KATR'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  OD ROKU 1999  \u00b7  SV\u011aTL\u00c1 NAD S\u00c1ZAVOU' },
+  { male: 'Mobiln\u00ed katr',      velky: ['Kvalita', 'ZARU\u010cENA'], popis: 'NESPOKOJENOST = PO\u0158EZ ZDARMA  \u00b7  OD ROKU 1999' },
+  { male: 'Zden\u011bk Novotn\u00fd', velky: ['Poctiv\u00fd', '\u0158EZ'],  popis: 'P\u0158ESN\u011a  \u00b7  NA M\u00cdRU  \u00b7  P\u0158\u00cdMO U V\u00c1S' },
+  { male: 'Mobiln\u00ed katr',      velky: ['Novotn\u00fd', '1999'],    popis: 'PO\u0158EZ KULATINY  \u00b7  \u0160T\u011aPKA  \u00b7  ZPRACOV\u00c1N\u00cd D\u0158EVA' },
+  { male: 'Zden\u011bk Novotn\u00fd', velky: ['P\u0159ijedeme', 'NA\u0158E\u017dEME'], popis: 'DOPRAVA STROJE ZDARMA  \u00b7  777 683 851' },
+  { male: 'Mobiln\u00ed katr Novotn\u00fd', velky: ['\u0158e\u017eeme', 'S CITEM'], popis: 'Z\u00c1RUKA KVALITY  \u00b7  27 LET ZKU\u0160ENOST\u00cd' },
+  { male: 'Zden\u011bk Novotn\u00fd', velky: ['Dobr\u00e9', 'D\u0158EVO'],  popis: 'Z VA\u0160\u00cd KULATINY  \u00b7  P\u0158ESN\u011a NA M\u00cdRU  \u00b7  OD ROKU 1999' },
+];
+function etchTexture(i) {
+  const N = NAPISY[i] || NAPISY[1];
   const c = document.createElement('canvas');
   c.width = 2048; c.height = 420;
   const g = c.getContext('2d');
   const F = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-  const lines = [
-    { t: 'Wood-Mizer®', font: `italic 800 78px ${F}`, x: 520, y: 92 },
-    { t: 'DoubleHARD', font: `italic 900 230px ${F}`, x: 20, y: 292 },
-    { t: 'HIGH-ALLOY BANDSAW BLADES  ·  10/30  ·  1¼″ × .042″', font: `700 56px ${F}`, x: 26, y: 382 },
-  ];
-  for (const L of lines) {
-    g.font = L.font;
-    g.fillStyle = 'rgba(255,190,140,0.55)'; g.fillText(L.t, L.x + 3, L.y + 3);
-    g.fillStyle = 'rgba(40,14,2,0.92)';     g.fillText(L.t, L.x, L.y);
-  }
+  const burn = (t, x, y) => {            // engraved look: light lower-right edge, dark burnt fill
+    g.fillStyle = 'rgba(255,190,140,0.55)'; g.fillText(t, x + 3, y + 3);
+    g.fillStyle = 'rgba(40,14,2,0.92)';     g.fillText(t, x, y);
+  };
+  // big line first, auto-fitted to the canvas width
+  let size = 230;
+  const fit = () => {
+    g.font = `italic 900 ${size}px ${F}`;
+    return g.measureText(N.velky[0]).width + size * 0.06 + g.measureText(N.velky[1]).width;
+  };
+  while (fit() > 1990 && size > 120) size -= 6;
+  const w0 = g.measureText(N.velky[0]).width;
+  burn(N.velky[0], 20, 292);
+  burn(N.velky[1], 20 + w0 + size * 0.06, 292);
+  const bigW = fit();
+  // small line on top, right-aligned over the big name (like the maker's name over the blade name)
+  g.font = `italic 800 78px ${F}`;
+  const sw = g.measureText(N.male).width;
+  burn(N.male, Math.max(20, Math.min(20 + bigW - sw, 2028 - sw)), 92);
+  // description underneath, shrunk if it is too long
+  let ps = 56;
+  do { g.font = `700 ${ps}px ${F}`; } while (g.measureText(N.popis).width > 2000 && (ps -= 2) > 30);
+  burn(N.popis, 26, 382);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return tex;
 }
 const etch = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4 * 420 / 2048),
-  new THREE.MeshStandardMaterial({ map: etchTexture(), transparent: true, roughness: 0.85, metalness: 0,
+  new THREE.MeshStandardMaterial({ map: etchTexture(CFG.napis), transparent: true, roughness: 0.85, metalness: 0,
     polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }));
 etch.rotation.x = -Math.PI / 2;
 etch.receiveShadow = true;
@@ -174,14 +201,20 @@ function render() { renderer.render(scene, camera); }
 export function layout() {
   const desk = innerWidth > 900;
   const hero = host.closest('.hero');
-  host.style.height = desk ? (CFG.vyska + Math.max(0, CFG.posun)) + 'vw' : '';   // room above when lifted
-  host.style.bottom = '';
+  // the canvas reaches EXTRA vw down over the green bar below the photo, so low teeth are never cut off
+  // sub-pages can override height / position / overlap with data-vyska, data-posun, data-extra
+  const VYSKA = host.dataset.vyska ? +host.dataset.vyska : CFG.vyska;
+  const POSUN = host.dataset.posun ? +host.dataset.posun : CFG.posun;
+  const EXTRA = host.dataset.extra ? +host.dataset.extra : (desk ? 10 : 6);
+  host.style.height = desk ? (VYSKA + Math.max(0, POSUN) + EXTRA) + 'vw' : '';   // room above when lifted
+  host.style.bottom = desk ? -EXTRA + 'vw' : '';
   if (hero) hero.style.setProperty('--text-posun', desk ? CFG.text + 'vw' : '0vw');
   const w = host.clientWidth, h = host.clientHeight;
   renderer.setSize(w, h, false);
   camera.fov = CFG.objektiv;
   camera.aspect = w / h;
-  const teeth = w > 900 ? CFG.zuby : w > 600 ? CFG.zuby * 0.74 : CFG.zuby * 0.55;
+  const ZUBY = host.dataset.zuby ? +host.dataset.zuby : CFG.zuby;   // sub-pages can show a smaller blade
+  const teeth = w > 900 ? ZUBY : w > 600 ? ZUBY * 0.74 : ZUBY * 0.55;
   const fovH = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
   const dist = (teeth * P / 2) / Math.tan(fovH / 2);
   const el = THREE.MathUtils.degToRad(CFG.pohled);
@@ -190,7 +223,7 @@ export function layout() {
   camera.lookAt(target);
   // blade height: pan the camera along its own up-axis so the blade moves up/down on the page
   camera.updateMatrixWorld();
-  const panVw = desk ? (CFG.posun > 0 ? CFG.posun / 2 : CFG.posun) : CFG.posun * 0.5;  // canvas already grew by half of a lift
+  const panVw = (desk ? (POSUN > 0 ? POSUN / 2 : POSUN) : POSUN * 0.5) + EXTRA / 2;  // canvas grew by half a lift and by EXTRA below
   const px = panVw * innerWidth / 100;          // vw -> px
   const unitsPerPx = 2 * camera.position.distanceTo(target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / h;
   const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
@@ -207,12 +240,14 @@ export function layout() {
 export function update(changes, rebuild) {
   Object.assign(CFG, changes);
   localStorage.setItem(KEY, JSON.stringify(CFG));
+  if ('napis' in changes) { etch.material.map.dispose(); etch.material.map = etchTexture(CFG.napis); etch.material.needsUpdate = true; }
   if (rebuild) buildBlade();
   layout();
 }
 export function reset() {
   localStorage.removeItem(KEY);
   Object.assign(CFG, DEFAULTS);
+  etch.material.map.dispose(); etch.material.map = etchTexture(CFG.napis); etch.material.needsUpdate = true;
   buildBlade(); layout();
 }
 
