@@ -14,8 +14,7 @@
     h.style.setProperty('--lista-l', l + '%');
     h.style.setProperty('--lista-hue', hue);
     if (l > 58) h.dataset.listaSvetla = ''; else delete h.dataset.listaSvetla;   // dark letters on a light bar
-    localStorage.setItem('mobilnikatr-lista-tmavost', v);
-    localStorage.setItem('mobilnikatr-lista-odstin', hue);
+    if (vlastni) localStorage.setItem('mobilnikatr-lista-tmavost2', v);   // saved only when moved in the panel
     if (vlastni) { h.dataset.listaVlastni = ''; localStorage.setItem('mobilnikatr-lista-vlastni', '1'); }
   };
   window.puvodniLista = function () {
@@ -23,7 +22,7 @@
     localStorage.setItem('mobilnikatr-lista-vlastni', '0');
   };
   if (localStorage.getItem('mobilnikatr-lista-vlastni') !== '0') document.documentElement.dataset.listaVlastni = '';   // owner's bar colour is the default
-  window.nastavTmavostListy(+(localStorage.getItem('mobilnikatr-lista-tmavost') || 21));
+  window.nastavTmavostListy(+(localStorage.getItem('mobilnikatr-lista-tmavost2') || 21));
   // own background colour: the rest (cards, text, lines) is derived from it
   var VLASTNI = ['--op-bg1','--op-bg2','--op-karta','--op-text','--op-text2','--op-nadpis','--op-cara','--op-pole','--op-dlazdice','--op-odkaz','--op-stin'];
   function hexRgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }

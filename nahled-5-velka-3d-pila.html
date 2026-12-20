@@ -174,10 +174,10 @@
     // corner picture: inline SVG (so the hare's ears can move); ?zajic=0..5 or the panel picks the variant
     (function () {
       var box = document.currentScript.previousElementSibling;
-      window.nactiZajice = function (n) {
+      window.nactiZajice = function (n, ulozit) {
         n = String(n);
         if (!/^[0-5]$/.test(n)) n = '1';
-        localStorage.setItem('mobilnikatr-zajic', n);
+        if (ulozit) localStorage.setItem('mobilnikatr-zajic2', n);
         if (n === '0') { box.style.display = 'none'; box.innerHTML = ''; return; }
         box.style.display = '';
         fetch('stromek-zajic-' + n + '.svg?v=4').then(function (r) { return r.text(); })
@@ -198,7 +198,7 @@
       };
       addEventListener('resize', function () { window.polohaZajice(); });
       var q = new URLSearchParams(location.search).get('zajic');
-      window.nactiZajice(q || localStorage.getItem('mobilnikatr-zajic') || '4');
+      window.nactiZajice(q || localStorage.getItem('mobilnikatr-zajic2') || '4', !!q);
       window.polohaZajice();
     })();
   </script>
@@ -544,7 +544,7 @@
   menuSel.value = document.documentElement.dataset.menu || 'cerne';
   // bar colour sliders: always visible, work with every menu style
   const tmav = document.getElementById('ladeni-tmavost'), tmavHod = document.getElementById('ladeni-tmavost-hod');
-  tmav.value = +(localStorage.getItem('mobilnikatr-lista-tmavost') || 21); tmavHod.textContent = tmav.value + ' %';
+  tmav.value = +(localStorage.getItem('mobilnikatr-lista-tmavost2') || 21); tmavHod.textContent = tmav.value + ' %';
   tmav.oninput = () => { tmavHod.textContent = tmav.value + ' %'; window.nastavTmavostListy(+tmav.value, 105, true); };   // olive hue, only darkness
   document.getElementById('ladeni-lista-puvodni').onclick = () => window.puvodniLista();
   menuSel.onchange = () => window.nastavMenu(menuSel.value);
@@ -552,7 +552,7 @@
   const NAZVY = ['žádný', 'Kreslený', 'Silueta', 'Polní zajíc', 'Linková kresba', 'Listnatý strom'];
   const vyberBox = document.getElementById('ladeni-zajic');
   function nastavZajice(n) {
-    window.nactiZajice(n);
+    window.nactiZajice(n, true);
     vyberBox.querySelectorAll('button').forEach(b => b.classList.toggle('vybrano', +b.dataset.n === n));
   }
   // position and size of the corner picture
@@ -579,7 +579,8 @@
     b.onclick = () => nastavZajice(n);
     vyberBox.appendChild(b);
   }
-  nastavZajice(+(localStorage.getItem('mobilnikatr-zajic') ?? 1));
+  // panel only highlights the current picture on load; it loads/saves one only when clicked
+  vyberBox.querySelectorAll('button').forEach(b => b.classList.toggle('vybrano', b.dataset.n === (localStorage.getItem('mobilnikatr-zajic2') || '4')));
   const root = document.getElementById('ladeni');
   document.getElementById('ladeni-prepinac').onclick = () => { root.classList.toggle('zavreno'); drzVOkne(); };
   document.getElementById('ladeni-zavrit').onclick = () => { root.classList.add('zavreno'); drzVOkne(); };
@@ -627,12 +628,12 @@
     napisSel.value = CFG.napis;
   };
   document.getElementById('ladeni-kopie').onclick = async (e) => {
-    const txt = Object.keys(DEFAULTS).map(k => `${k}: ${CFG[k]}`).join(', ') + `, tema: ${document.documentElement.dataset.tema}${document.documentElement.dataset.tema === 'vlastni' ? ' ' + (localStorage.getItem('mobilnikatr-tema-barva') || '') : ''}, galerie: ${document.documentElement.dataset.galerie}, menu: ${document.documentElement.dataset.menu}, lista: ${localStorage.getItem('mobilnikatr-lista-vlastni') ? (localStorage.getItem('mobilnikatr-lista-tmavost') || 40) + ' %' : 'původní'}, podklad-svetlost: ${localStorage.getItem('mobilnikatr-podklad-svetlost') || '-'}, obrazek: ${localStorage.getItem('mobilnikatr-zajic') ?? 1}, obrazek-poloha: ${localStorage.getItem('mobilnikatr-zajic-poloha') || 'výchozí'}`;
+    const txt = Object.keys(DEFAULTS).map(k => `${k}: ${CFG[k]}`).join(', ') + `, tema: ${document.documentElement.dataset.tema}${document.documentElement.dataset.tema === 'vlastni' ? ' ' + (localStorage.getItem('mobilnikatr-tema-barva') || '') : ''}, galerie: ${document.documentElement.dataset.galerie}, menu: ${document.documentElement.dataset.menu}, lista: ${localStorage.getItem('mobilnikatr-lista-vlastni') ? (localStorage.getItem('mobilnikatr-lista-tmavost2') || 40) + ' %' : 'původní'}, podklad-svetlost: ${localStorage.getItem('mobilnikatr-podklad-svetlost') || '-'}, obrazek: ${localStorage.getItem('mobilnikatr-zajic2') || 4}, obrazek-poloha: ${localStorage.getItem('mobilnikatr-zajic-poloha') || 'výchozí'}`;
     try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Zkopírováno ✓'; }
     catch { prompt('Zkopírujte nastavení:', txt); }
     setTimeout(() => e.target.textContent = 'Zkopírovat nastavení', 1800);
   };
 </script>
-<script src="onepage.js?v=13"></script>
+<script src="onepage.js?v=14"></script>
 </body>
 </html>
