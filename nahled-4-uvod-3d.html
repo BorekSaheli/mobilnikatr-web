@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Náhled 4 – Úvod s 3D logem | Mobilní katr Zdeněk Novotný</title>
+<style>
+  :root { --orange:#e8873a; --green:#3d8b2f; --red:#d9302b; --dark:#1f2a1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#222; line-height:1.55; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+
+  /* úvodní strana: celá fotka katru bez ořezu + velké 3D logo */
+  .hero { position:relative; background:#141a12; color:#fff; }
+  .hero-photo { display:block; width:100%; aspect-ratio:4608/2592; object-fit:cover; }
+  .hero-over { position:absolute; inset:0; display:flex; flex-direction:column;
+               background:linear-gradient(90deg,rgba(16,22,14,.93) 0%,rgba(16,22,14,.82) 40%,rgba(16,22,14,.45) 58%,rgba(16,22,14,0) 76%); }
+  .top { display:flex; align-items:center; justify-content:flex-end; padding:18px 0; gap:16px; }
+  nav { display:flex; gap:22px; font-size:15px; }
+  nav a { text-decoration:none; opacity:.88; }
+  nav a:hover { opacity:1; }
+  .hero-body { margin:auto 0; padding:0 0 6%; max-width:560px; }
+  .big-logo { display:block; width:min(520px,40vw); height:auto; margin:0 0 26px -6px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+  .hero h1 { font-size:30px; line-height:1.2; margin:0 0 10px; }
+  .hero p { font-size:17px; margin:0 0 22px; opacity:.92; }
+  .btn { display:inline-block; background:var(--orange); color:#fff; text-decoration:none; padding:13px 20px; border-radius:6px; font-weight:700; margin:0 10px 10px 0; }
+  .btn.ghost { background:transparent; border:2px solid #fff; padding:11px 18px; }
+  @media (max-width:900px) {
+    .hero-over { position:static; background:#141a12; }
+    .top { display:none; }
+    .hero-body { padding:26px 0 30px; }
+    .big-logo { width:100%; max-width:440px; margin:0 0 18px; }
+    .hero h1 { font-size:24px; }
+  }
+
+  .facts { background:var(--orange); color:#fff; }
+  .facts .wrap { display:grid; grid-template-columns:repeat(4,1fr); text-align:center; padding:18px 20px; gap:10px; }
+  .facts b { display:block; font-size:22px; }
+  .facts span { font-size:14px; opacity:.95; }
+
+  .services { padding:56px 0; }
+  .services h2.title { text-align:center; font-size:28px; margin:0 0 30px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center; margin-bottom:40px; }
+  .row img { width:100%; height:280px; object-fit:cover; border-radius:8px; display:block; }
+  .row.flip img { order:2; }
+  .row h3 { font-size:22px; margin:0 0 10px; color:var(--green); }
+  .row ul { margin:0; padding-left:18px; }
+
+  footer { background:var(--dark); color:#cfd6cb; padding:30px 0; font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  footer b { color:#fff; }
+
+  @media (max-width:820px) {
+    nav { display:none; }
+    .facts .wrap { grid-template-columns:1fr 1fr; }
+    .row { grid-template-columns:1fr; gap:14px; }
+    .row.flip img { order:0; }
+    .row img { height:210px; }
+  }
+
+  .brand img { height:var(--lh,84px) !important; }
+  @media (max-width:820px) { .brand img { height:var(--lhm,56px) !important; } }
+
+  /* --- nápady od konkurence --- */
+  .ex { padding:46px 0; }
+  .ex.alt { background:#f3f5f1; }
+  .ex h2 { font-family:inherit; font-size:26px; margin:0 0 6px; }
+  .ex .lead2 { color:#666; margin:0 0 22px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chips span { background:#fff; border:1px solid #e4ddd2; border-radius:8px; padding:10px 16px; font-weight:600; font-family:inherit; }
+  .why { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .why div { background:#fff; border-radius:8px; padding:18px; border-top:3px solid #e8873a; }
+  .why b { display:block; font-family:inherit; margin-bottom:4px; }
+  .why span { font-size:14px; color:#555; }
+  .prep { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:start; }
+  .prep ol { margin:0; padding-left:22px; }
+  .prep li { margin-bottom:8px; }
+  .price { background:#fff; border:2px solid #e8873a; border-radius:8px; padding:22px; }
+  .price .big { font-family:inherit; font-size:30px; font-weight:800; color:#e8873a; margin:4px 0 10px; }
+  .price ul { margin:0 0 16px; padding-left:18px; font-size:15px; }
+  .doplnit { background:#fff3a8; border-bottom:2px dashed #d4a800; padding:0 4px; color:#6b5500; font-weight:700; }
+  .area { text-align:center; font-size:15px; color:#555; padding:14px 0; border-top:1px solid #e9e4dc; }
+  .area b { color:#222; }
+  @media (max-width:820px) { .why { grid-template-columns:1fr 1fr; } .prep { grid-template-columns:1fr; } }
+  .call { background:#e8873a; color:#fff; text-decoration:none; padding:11px 18px; border-radius:6px; font-weight:700; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <img class="hero-photo" src="https://mobilnikatr.cz/images/foto9.jpg" alt="Mobilní pásová pila při pořezu kulatiny">
+  <div class="hero-over">
+    <div class="wrap top">
+      <nav><a href="#">Služby</a><a href="#">Ceník</a><a href="#">Technické info</a><a href="#">Fotogalerie</a><a href="#">Kontakt</a></nav>
+    </div>
+    <div class="wrap">
+      <div class="hero-body">
+        <img class="big-logo" src="logo-6a62-svetle.svg?v=2" alt="Mobilní katr – Zdeněk Novotný">
+        <h1>Nařežeme vaši kulatinu přímo na místě</h1>
+        <p>Mobilní katr, energetická štěpka a zpracování dřeva. Spolehlivě už od roku 1999.</p>
+        <a class="btn" href="tel:+420777683851">📞 Zavolat 777 683 851</a>
+        <a class="btn ghost" href="#">Domluvit pořez</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div><b>od 1999</b><span>zkušenosti s pořezem</span></div>
+    <div><b>13 m</b><span>max. délka kmene</span></div>
+    <div><b>0 Kč</b><span>doprava stroje</span></div>
+    <div><b>100 %</b><span>nespokojenost = zdarma</span></div>
+  </div>
+</section>
+
+<section class="services wrap">
+  <h2 class="title">Co pro vás uděláme</h2>
+  <div class="row">
+    <img src="https://mobilnikatr.cz/images/foto2.jpg" alt="Kulatina">
+    <div><h3>Pořez kulatiny</h3><ul><li>délka kmene 13 m, po dohodě i delší</li><li>maximální průměr kmene 60 cm</li><li>jakýkoliv sortiment včetně hranění, i tvrdé dřevo</li><li>věrnostní slevy na opakovaný pořez</li></ul></div>
+  </div>
+  <div class="row flip">
+    <img src="https://mobilnikatr.cz/images/foto4.jpg" alt="Štěpka">
+    <div><h3>Energetická štěpka O2</h3><ul><li>výroba zelené ekologické štěpky pro elektrárny</li><li>nákup a prodej štěpky</li><li>úklid mýtiny po těžbě</li></ul></div>
+  </div>
+  <div class="row">
+    <img src="https://mobilnikatr.cz/images/foto1.jpg" alt="Řezivo">
+    <div><h3>Další služby</h3><ul><li>sušení truhlářského řeziva v kondenzační sušárně do 4 m</li><li>strojní krácení a štípání palivového dřeva, u domu i v lese</li><li>pronájem strojů</li></ul></div>
+  </div>
+</section>
+
+
+<section class="ex">
+  <div class="wrap">
+    <h2>Co z vaší kulatiny nařežeme</h2>
+    <p class="lead2">Řezivo nařežeme přesně na rozměry, které potřebujete.</p>
+    <div class="chips"><span>Trámy</span><span>Krokve</span><span>Hranoly</span><span>Fošny</span><span>Prkna</span><span>Latě</span><span>Hraněné řezivo</span><span>Tvrdé dřevo</span></div>
+  </div>
+</section>
+
+<section class="ex alt">
+  <div class="wrap">
+    <h2>Proč mobilní katr</h2>
+    <p class="lead2">Nevozíte dřevo na pilu, pila přijede za vámi.</p>
+    <div class="why">
+      <div><b>Žádný převoz dřeva</b><span>Ušetříte za odvoz kulatiny na pilu a řeziva zpátky.</span></div>
+      <div><b>Doprava stroje zdarma</b><span>Katr přivezeme na místo pořezu bez příplatku.</span></div>
+      <div><b>Vše zůstane vám</b><span>Odřezky a piliny vám zůstanou na topení či podestýlku.</span></div>
+      <div><b>Pořez zdarma, když nebudete spokojeni</b><span>Za svou práci ručíme. Řežeme od roku 1999.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ex">
+  <div class="wrap prep">
+    <div>
+      <h2>Jak se připravit na pořez</h2>
+      <p class="lead2">Když bude vše nachystané, začneme hned po příjezdu.</p>
+      <ol>
+        <li>Rovné místo pro postavení katru s dobrým příjezdem.</li>
+        <li>Kulatinu složenou tak, aby šla dobře navalit na katr.</li>
+        <li>Místo, kam budeme skládat hotové řezivo.</li>
+        <li>Přípojku 380 V s jističem 16 A (charakteristika D) nebo 25 A.</li>
+        <li>Seznam, jaké řezivo a v jakých rozměrech chcete.</li>
+      </ol>
+    </div>
+    <div class="price">
+      <b>Cena pořezu</b>
+      <div class="big">od <span class="doplnit">___</span> Kč/m³</div>
+      <ul>
+        <li>doprava stroje na místo pořezu zdarma</li>
+        <li>věrnostní slevy na opakovaný pořez</li>
+        <li>spotřeba stroje cca 4 kWh/m³ kulatiny</li>
+      </ul>
+      <a class="call" href="tel:+420777683851" style="display:inline-block">Domluvit pořez</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap area">Sídlo <b>Světlá nad Sázavou</b> · jezdíme <span class="doplnit">doplnit: např. Vysočina do 50 km, po dohodě dál</span></div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Zdeněk Novotný</b><br>Čapkova 487, 582 91 Světlá nad Sázavou<br>IČ 45951438</div>
+    <div>Mobil: <b>777 683 851</b><br>Telefon: 569 452 743<br>novotny@mobilnikatr.cz</div>
+  </div>
+</footer>
+</body>
+</html>
