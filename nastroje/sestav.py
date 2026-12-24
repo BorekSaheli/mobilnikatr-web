@@ -32,6 +32,10 @@ for f in ('sekce.css', 'styl.css', 'preklad.js', 'onepage.js', 'pila3d.js', 'naz
 for a, b in (('ikona-web.svg', 'ikona.svg'), ('ikona-web-96.png', 'ikona-96.png'), ('ikona-web-180.png', 'ikona-180.png')): shutil.copy(Z + a, C + b)
 shutil.copytree(Z + 'knihovny', C + 'knihovny')
 for f in os.listdir(Z + 'videa'): shutil.copy(Z + 'videa/' + f, C + 'videa/' + f)
+POCITADLO = True       # visit counter with a weekly e-mail (tested in PHP 8.4)
+if POCITADLO:
+    shutil.copy(Z + 'pocitadlo.js', C); shutil.copy(Z + 'nastroje/pocitadlo.php', C)
+    os.makedirs(C + 'statistika'); open(C + 'statistika/.htaccess', 'w').write('Require all denied\n')      # its numbers live here on the server, closed to visitors
 shutil.copy(Z + 'nastroje/odeslat.php', C); shutil.copy(Z + 'nastroje/htaccess.txt', C + '.htaccess')
 
 # --- main page ---
@@ -54,6 +58,7 @@ s = re.sub(r'<title>.*?</title>', f'''<title>Mobilní katr Zdeněk Novotný | Po
 <script type="application/ld+json">{FIRMA}</script>
 <script type="application/ld+json">{STRANKA}</script>''', s)
 s = nahrad(s, 'id="poptavka-formular" novalidate', 'id="poptavka-formular" action="odeslat.php" method="post" data-odesila novalidate')
+if POCITADLO: s = nahrad(s, '</body>', '<script src="pocitadlo.js?v=1" defer></script>\n</body>')
 s = nahrad(s, '<img class="hero-photo" src="https://mobilnikatr.cz/images/foto9.jpg"',
            '<img class="hero-photo" fetchpriority="high" src="fotky/foto9.jpg" srcset="fotky/foto9-1200.jpg 1200w, fotky/foto9.jpg 2400w" sizes="(max-width:900px) 200vw, 100vw"')
 s = nahrad(s, '<img src="https://mobilnikatr.cz/images/foto9.jpg"', '<img src="fotky/foto9-1200.jpg"')      # the gallery needs only the smaller copy
@@ -62,6 +67,7 @@ open(C + 'index.html', 'w').write(s)
 
 g = open(Z + 'gdpr.html').read().replace('https://mobilnikatr.cz/images/', 'fotky/').replace(HLAVNI, './')
 g = nahrad(g, '</title>', '</title>\n<link rel="canonical" href="https://mobilnikatr.cz/gdpr.html">\n' + IKONA)
+if not POCITADLO: g, n = re.subn(r'<p><b>Počítadlo návštěv\.</b>.*?</p>\n', '', g, flags=re.S); assert n == 1
 open(C + 'gdpr.html', 'w').write(g)
 
 # --- photos ---
