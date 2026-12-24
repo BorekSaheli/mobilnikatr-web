@@ -115,7 +115,7 @@
     'Kam jezdíme:': ['Where we go:', '対応地域：'],
     'celá Česká republika, po dohodě kamkoliv': ['the whole Czech Republic, anywhere by arrangement', 'チェコ全土、ご相談によりどこへでも'],
     'prohlášení o ochraně osobních údajů': ['privacy policy (in Czech)', '個人情報保護方針（チェコ語）'],
-    'Zobrazit na Mapy.cz': ['Show on Mapy.cz', 'Mapy.czで表示'],
+    'Zobrazit na Google Maps': ['Show on Google Maps', 'Google マップで表示'],
     'Pořez kulatiny mobilním katrem, energetická štěpka a zpracování dřeva. Od roku 1999.': ['Log sawing with a mobile sawmill, energy wood chips and timber processing. Since 1999.', '移動式製材機による丸太製材、燃料用ウッドチップ、木材加工。1999年から。'],
     'Zdeněk Novotný · IČ 45951438 · plátce DPH · zapsán v živnostenském rejstříku ·': ['Zdeněk Novotný · Company ID (IČ) 45951438 · VAT registered · entered in the Czech Trade Register ·', 'Zdeněk Novotný · 事業者番号（IČ）45951438 · 付加価値税（VAT）課税事業者 · チェコ営業登録簿に登録 ·'],
     'Na stránce': ['On this page', 'このページ'],

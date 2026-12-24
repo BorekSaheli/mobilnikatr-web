@@ -239,7 +239,7 @@ stranka('kontakt.html', 'Kontakt', 'Jsme tu pro vás', 'Kontakt',
       <li><b>Místo podnikání:</b> Dolní 419, 582 91 Světlá nad Sázavou</li>
       <li><b>GDPR:</b> <a href="gdpr.html">prohlášení o ochraně osobních údajů</a></li>
     </ul>
-    <p style="margin-top:22px"><a class="btn" href="https://mapy.com/cs/zakladni?source=addr&amp;id=9990909&amp;x=15.3980521&amp;y=49.6670502&amp;z=17" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    <p style="margin-top:22px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Doln%C3%AD%20419%2C%20582%2091%20Sv%C4%9Btl%C3%A1%20nad%20S%C3%A1zavou" target="_blank" rel="noopener">Zobrazit na Google Maps</a></p>
   </div>
   <div>
     <h2>Domluvte si pořez</h2>
@@ -305,7 +305,7 @@ stranka('gdpr.html', 'Ochrana osobních údajů', 'GDPR', 'Ochrana osobních úd
 <h2>3. Cookies a podobné technologie</h2>
 <p>Web <b>nepoužívá cookies</b> ani analytické a reklamní nástroje (například Google Analytics nebo Facebook Pixel). Proto po vás nežádáme souhlas s cookies.</p>
 <p>Když si na webu sami zvolíte jazyk, uloží se tato volba do úložiště vašeho prohlížeče (localStorage), abyste ji nemuseli zadávat při každé návštěvě. Zůstává jen ve vašem zařízení, nám ani nikomu jinému se neodesílá a kdykoli ji smažete vymazáním dat webu v prohlížeči. Bez vaší volby se neukládá nic.</p>
-<p>Odkaz „Zobrazit na Mapy.cz“ vede na web společnosti Seznam.cz. Ta zpracovává údaje podle vlastních zásad, teprve když odkaz otevřete.</p>
+<p>Odkaz „Zobrazit na Google Maps“ vede na web společnosti Google. Ta zpracovává údaje podle vlastních zásad, teprve když odkaz otevřete.</p>
 
 <h2>4. Komu údaje předáváme</h2>
 <p>Vaše údaje neprodáváme ani je nepředáváme za účelem reklamy. Přístup k nim mohou mít jen:</p>

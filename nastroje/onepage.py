@@ -5,7 +5,7 @@ import re
 OUT = '/Users/borek/mobilnikatr-nahledy/'
 SOUBOR = OUT + 'nahled-5-velka-3d-pila.html'
 FOTO = 'https://mobilnikatr.cz/images/'
-MAPA = 'https://mapy.com/cs/zakladni?source=addr&amp;id=9990909&amp;x=15.3980521&amp;y=49.6670502&amp;z=17'
+MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=Doln%C3%AD%20419%2C%20582%2091%20Sv%C4%9Btl%C3%A1%20nad%20S%C3%A1zavou'
 VIDEA = {
     'stepkovani': ('Výroba energetické štěpky', '0:21'), 'rez-kmene': ('Řez kulatiny', '0:17'),
     'kmen-na-katru': ('Kmen připravený k řezu', '0:13'), 'ovladani': ('Přesné nastavení rozměru', '0:17')}
@@ -73,7 +73,7 @@ KONTAKT = f'''<section class="sekce n-kontakt" id="kontakt"><div class="owrap n-
     <dl class="n-udaje">
       <div><dt>Pevná linka</dt><dd><a href="tel:+420569452743">569 452 743</a></dd></div>
       <div><dt>E-mail</dt><dd><a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a></dd></div>
-      <div><dt>Adresa</dt><dd>Dolní 419, 582 91 Světlá nad Sázavou<br><a href="{MAPA}" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Dolní 419, 582 91 Světlá nad Sázavou<br><a href="{MAPA}" target="_blank" rel="noopener">Zobrazit na Google Maps</a></dd></div>
       <div><dt>Kam jezdíme</dt><dd>celá Česká republika, po dohodě kamkoliv</dd></div>
     </dl>
   </div>
