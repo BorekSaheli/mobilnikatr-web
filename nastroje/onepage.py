@@ -66,6 +66,10 @@ TECH = f'''<section class="sekce b2" id="info"><div class="owrap">
   </ol>
 </div></section>'''
 
+# copy symbol; turns into a tick for a moment after copying
+KOPIE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="k-list"><rect x="9" y="9" width="11" height="11" rx="2"/>'
+         '<path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></g><path class="k-hotovo" d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
+
 KONTAKT = f'''<section class="sekce n-kontakt" id="kontakt"><div class="owrap n-kontakt-mrizka">
   <div>
     <h2>Domluvme se</h2>
@@ -74,7 +78,7 @@ KONTAKT = f'''<section class="sekce n-kontakt" id="kontakt"><div class="owrap n-
       <div><span>Pevná linka</span><a class="n-telefon" href="tel:+420569452743" aria-label="Zavolat 569 452 743">{IKONA}569 452 743</a></div>
     </div>
     <dl class="n-udaje">
-      <div><dt>E-mail</dt><dd class="n-email"><a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a><button class="n-kopie" type="button" data-kopie="novotny@mobilnikatr.cz" aria-label="Kopírovat e-mailovou adresu">Kopírovat</button><span class="n-skryte" role="status"></span></dd></div>
+      <div><dt>E-mail</dt><dd class="n-email"><a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a><button class="n-kopie" type="button" data-kopie="novotny@mobilnikatr.cz" aria-label="Kopírovat e-mailovou adresu" title="Kopírovat">{KOPIE}</button><span class="n-stav" role="status"></span></dd></div>
       <div><dt>Adresa</dt><dd>Dolní 419, 582 91 Světlá nad Sázavou<br><a href="{MAPA}" target="_blank" rel="noopener">Zobrazit na Google Maps</a></dd></div>
       <div><dt>Kam jezdíme</dt><dd>celá Česká republika, po dohodě kamkoliv</dd></div>
     </dl>

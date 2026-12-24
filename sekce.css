@@ -363,11 +363,18 @@ html:not([data-galerie="pod"]) .op .n-pas .pas-fotek img { height:min(52vh,440px
 .op .n-udaje { margin:0; } .op .n-udaje div { padding:12px 0; border-top:1px solid var(--op-cara); }
 .op .n-udaje dt { font-size:14px; color:var(--op-text2); } .op .n-udaje dd { margin:0; font-weight:600; }
 /* copy button beside the e-mail: for visitors whose computer has no mail program behind mailto: links */
-.op .n-email { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
-.op .n-kopie { min-width:110px; min-height:32px; padding:4px 11px; border:1px solid currentColor; border-radius:6px; background:none; color:var(--op-nadpis); font-family:inherit; font-size:14px; font-weight:600; line-height:1.3; cursor:pointer; }
-.op .n-kopie:hover { background:rgba(31,42,28,.1); } .op .n-kopie.hotovo { background:#1f2a1c; border-color:#1f2a1c; color:#fff; }
-.op .n-kopie:focus-visible { outline:2px solid var(--op-odkaz); outline-offset:2px; }
-.op .n-skryte { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.op .n-email { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; }
+.op .n-kopie { display:grid; place-items:center; width:40px; height:40px; margin:-7px 0; padding:0; border:0; border-radius:8px; background:none; color:var(--op-nadpis); opacity:.6; cursor:pointer; }
+.op .n-kopie svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.op .n-kopie .k-hotovo, .op .n-kopie.hotovo .k-list { display:none; } .op .n-kopie.hotovo .k-hotovo { display:inline; stroke-width:2.4; }
+.op .n-kopie:hover, .op .n-kopie.hotovo { opacity:1; }
+.op .n-kopie:focus-visible { opacity:1; outline:2px solid var(--op-odkaz); outline-offset:-2px; }
+.op .n-stav { font-size:14px; font-weight:400; }
+@media (hover:hover) and (pointer:fine) {      /* with a mouse the symbol shows only over the e-mail row; on touch screens it is always there */
+  .op .n-kopie { opacity:0; transition:opacity .15s; }
+  .op .n-udaje > div:hover .n-kopie { opacity:.6; }
+  .op .n-udaje > div .n-kopie:hover, .op .n-udaje > div .n-kopie:focus-visible, .op .n-udaje > div .n-kopie.hotovo { opacity:1; }
+}
 .op form.poptavka h3 { margin:0; font-size:22px; scroll-margin-top:110px; }
 .op form.poptavka input, .op form.poptavka textarea { min-width:0; width:100%; }
 

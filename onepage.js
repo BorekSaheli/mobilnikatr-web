@@ -132,8 +132,8 @@
   [].slice.call(document.querySelectorAll('.n-kopie')).forEach(function (b) {
     var stav = b.parentNode.querySelector('[role="status"]'), odkaz = b.parentNode.querySelector('a'), cas;
     var rekni = function (t, ok) {
-      b.textContent = t; stav.textContent = t; b.classList.toggle('hotovo', ok);
-      clearTimeout(cas); cas = setTimeout(function () { b.textContent = 'Kopírovat'; stav.textContent = ''; b.classList.remove('hotovo'); }, 2500);
+      stav.textContent = t; b.classList.toggle('hotovo', ok);
+      clearTimeout(cas); cas = setTimeout(function () { stav.textContent = ''; b.classList.remove('hotovo'); }, 2500);
     };
     var nahradne = function () {                                // older browsers: select the address and copy the selection
       var vyber = getSelection(), r = document.createRange(), ok = false;
@@ -164,7 +164,7 @@
     tl.disabled = true; rekni('Odesíláme…');
     fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
-      .then(function (o) { if (!o.ok) throw 0; f.reset(); rekni('Děkujeme, poptávka je odeslaná. Ozveme se vám na uvedené telefonní číslo.'); })
+      .then(function (o) { if (!o.ok) throw 0; f.reset(); document.dispatchEvent(new Event('poptavka-odeslana')); rekni('Děkujeme, poptávka je odeslaná. Ozveme se vám na uvedené telefonní číslo.'); })
       .catch(function () { rekni('Poptávku se nepodařilo odeslat. Zavolejte prosím na 777 683 851.'); })
       .then(function () { tl.disabled = false; });
   });
