@@ -26,7 +26,7 @@ def pas(fotky):
             f'<button class="pas-sipka vpravo" type="button" aria-label="Další fotografie">›</button></div>')
 
 ALT = {1: 'Hotové hranoly', 2: 'Složená kulatina', 4: 'Štěpka s metrem', 6: 'Štěpkovač při práci na dvoře', 7: 'Traktor s drapákem',
-       8: 'Štěpkovač za traktorem', 10: 'Štěpkování do přívěsu', 11: 'Vyvážečka v lese'}
+       8: 'Štěpkovač za traktorem', 9: 'Mobilní pásová pila při pořezu kulatiny', 10: 'Štěpkování do přívěsu', 11: 'Vyvážečka v lese'}
 F = lambda *n: [(i, ALT[i]) for i in n]
 
 # language choice: small flag button that opens a list (flags as SVG – Windows does not draw flag emoji)
@@ -69,10 +69,12 @@ TECH = f'''<section class="sekce b2" id="info"><div class="owrap">
 KONTAKT = f'''<section class="sekce n-kontakt" id="kontakt"><div class="owrap n-kontakt-mrizka">
   <div>
     <h2>Domluvme se</h2>
-    <a class="n-telefon" href="tel:+420777683851" aria-label="Zavolat 777 683 851">{IKONA}777 683 851</a>
+    <div class="n-telefony">
+      <div><span>Mobil</span><a class="n-telefon" href="tel:+420777683851" aria-label="Zavolat 777 683 851">{IKONA}777 683 851</a></div>
+      <div><span>Pevná linka</span><a class="n-telefon" href="tel:+420569452743" aria-label="Zavolat 569 452 743">{IKONA}569 452 743</a></div>
+    </div>
     <dl class="n-udaje">
-      <div><dt>Pevná linka</dt><dd><a href="tel:+420569452743">569 452 743</a></dd></div>
-      <div><dt>E-mail</dt><dd><a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a></dd></div>
+      <div><dt>E-mail</dt><dd class="n-email"><a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a><button class="n-kopie" type="button" data-kopie="novotny@mobilnikatr.cz" aria-label="Kopírovat e-mailovou adresu">Kopírovat</button><span class="n-skryte" role="status"></span></dd></div>
       <div><dt>Adresa</dt><dd>Dolní 419, 582 91 Světlá nad Sázavou<br><a href="{MAPA}" target="_blank" rel="noopener">Zobrazit na Google Maps</a></dd></div>
       <div><dt>Kam jezdíme</dt><dd>celá Česká republika, po dohodě kamkoliv</dd></div>
     </dl>
@@ -120,7 +122,7 @@ SEKCE = f'''<section class="sekce" id="sluzby"><div class="owrap">
 <section class="sekce videa-pas" id="galerie"><div class="owrap">
   <h2 class="videa-nadpis">Fotky a videa</h2>
   <div class="videa-mrizka" id="videa">{video('stepkovani','siroke hlavni')}{video('rez-kmene','vysoke')}{video('kmen-na-katru','siroke')}{video('ovladani','siroke')}</div>
-</div><div class="n-pas">{pas(F(2,1,10,11,7,8,4,6))}</div></section>
+</div><div class="n-pas">{pas(F(9,2,1,10,11,7,8,4,6))}</div></section>
 {KONTAKT}'''
 
 MENU = [('#sluzby', 'Služby a ceny'), ('#info', 'Technické info'), ('#galerie', 'Fotky a videa'), ('#kontakt', 'Kontakt')]

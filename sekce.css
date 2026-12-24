@@ -355,11 +355,19 @@ html:not([data-galerie="pod"]) .op .n-pas .pas-fotek img { height:min(52vh,440px
 /* contact + enquiry in one section */
 .op .n-kontakt-mrizka { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(30px,5vw,72px); align-items:start; }
 .op .n-kontakt h2 { margin-bottom:10px; }
-.op .n-telefon { display:inline-flex; align-items:center; gap:8px; margin:6px 0 26px; padding:8px 14px; border-radius:6px; background:#e8873a; color:#fff;
-  font-size:17px; font-weight:700; text-decoration:none; white-space:nowrap; }   /* same button as in the top bar */
+.op .n-telefony { display:flex; flex-wrap:wrap; gap:14px 18px; margin:6px 0 26px; }   /* mobile and landline: two identical buttons, each under its label */
+.op .n-telefony span { display:block; margin-bottom:4px; font-size:14px; color:var(--op-text2); }
+.op .n-telefon { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:6px; background:#e8873a; color:#fff;
+  font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; text-decoration:none; white-space:nowrap; }   /* same button as in the top bar; even digits = both buttons equally wide */
 .op .n-telefon:hover { background:#d9772b; }
 .op .n-udaje { margin:0; } .op .n-udaje div { padding:12px 0; border-top:1px solid var(--op-cara); }
 .op .n-udaje dt { font-size:14px; color:var(--op-text2); } .op .n-udaje dd { margin:0; font-weight:600; }
+/* copy button beside the e-mail: for visitors whose computer has no mail program behind mailto: links */
+.op .n-email { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+.op .n-kopie { min-width:110px; min-height:32px; padding:4px 11px; border:1px solid currentColor; border-radius:6px; background:none; color:var(--op-nadpis); font-family:inherit; font-size:14px; font-weight:600; line-height:1.3; cursor:pointer; }
+.op .n-kopie:hover { background:rgba(31,42,28,.1); } .op .n-kopie.hotovo { background:#1f2a1c; border-color:#1f2a1c; color:#fff; }
+.op .n-kopie:focus-visible { outline:2px solid var(--op-odkaz); outline-offset:2px; }
+.op .n-skryte { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .op form.poptavka h3 { margin:0; font-size:22px; scroll-margin-top:110px; }
 .op form.poptavka input, .op form.poptavka textarea { min-width:0; width:100%; }
 

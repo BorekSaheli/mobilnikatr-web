@@ -13,6 +13,8 @@
     'Mobilní katr, energetická štěpka a zpracování dřeva. Spolehlivě už od roku 1999.': ['Mobile sawmill, energy wood chips and timber processing. Reliable since 1999.', '移動式製材機、燃料用ウッドチップ、木材加工。1999年からの確かな実績。'],
     '📞 Zavolat 777 683 851': ['📞 Call +420 777 683 851', '📞 電話 +420 777 683 851'],
     'Zavolat 777 683 851': ['Call +420 777 683 851', '+420 777 683 851に電話する'],
+    'Kopírovat': ['Copy', 'コピー'], 'Zkopírováno': ['Copied', 'コピーしました'], 'Adresa je označená': ['Address selected', 'アドレスを選択しました'], 'Kopírovat e-mailovou adresu': ['Copy the e-mail address', 'メールアドレスをコピー'],
+    'Zavolat 569 452 743': ['Call +420 569 452 743', '+420 569 452 743に電話する'],
     'Domluvit pořez': ['Book a sawing job', '製材を予約する'],
     'od 1999': ['since 1999', '1999年から'], 'zkušenosti s pořezem': ['of sawing experience', '製材の経験'],
     'max. délka kmene': ['max. log length', '丸太の最大長'], 'doprava stroje': ['machine transport', '機械の運搬費'],

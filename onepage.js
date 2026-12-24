@@ -128,6 +128,25 @@
     });
   }
 
+  // ---- copy the e-mail address (mailto: does nothing on computers without a mail program) ----
+  [].slice.call(document.querySelectorAll('.n-kopie')).forEach(function (b) {
+    var stav = b.parentNode.querySelector('[role="status"]'), odkaz = b.parentNode.querySelector('a'), cas;
+    var rekni = function (t, ok) {
+      b.textContent = t; stav.textContent = t; b.classList.toggle('hotovo', ok);
+      clearTimeout(cas); cas = setTimeout(function () { b.textContent = 'Kopírovat'; stav.textContent = ''; b.classList.remove('hotovo'); }, 2500);
+    };
+    var nahradne = function () {                                // older browsers: select the address and copy the selection
+      var vyber = getSelection(), r = document.createRange(), ok = false;
+      r.selectNodeContents(odkaz); vyber.removeAllRanges(); vyber.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { vyber.removeAllRanges(); rekni('Zkopírováno', true); } else rekni('Adresa je označená', false);   // stays selected for Ctrl+C
+    };
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.kopie).then(function () { rekni('Zkopírováno', true); }, nahradne);
+      else nahradne();
+    });
+  });
+
   // ---- enquiry form: sends through odeslat.php on the real site (data-odesila); the preview only says so ----
   var f = document.getElementById('poptavka-formular');
   if (f) f.addEventListener('submit', function (e) {

@@ -11,7 +11,8 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://mobilnikatr.cz%{REQUEST_URI} [R=301,L]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} (^www\.|mobilnikatr\.eu) [NC]
 RewriteRule ^ https://mobilnikatr.cz%{REQUEST_URI} [R=301,L]
 # pages of the previous site
 RewriteRule ^index\.htm$ / [R=301,L]
