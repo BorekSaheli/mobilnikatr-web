@@ -336,3 +336,84 @@ html[data-lista-vlastni]:not([data-lista-svetla]) .op-menu .logo-tmave { display
   .op-menu .tel .tel-cislo { display:none; }
   .op-menu .tel { padding:6px 10px; font-size:15px; line-height:1; }
 }
+
+/* ================= shortened page (layout A, chosen by the owner) ================= */
+.op .sekce { padding:clamp(52px,7vw,88px) 0; }
+.op h2 { font-size:clamp(28px,3.4vw,44px); letter-spacing:-.015em; text-wrap:balance; margin:0 0 28px; }
+.op p { text-wrap:pretty; }
+.op .n-pod { font-size:22px; margin:44px 0 18px; }
+.op ol.kroky.n-kroky { display:grid; grid-template-columns:repeat(4,1fr); gap:20px 28px; }
+.op ol.kroky.n-kroky li { padding-bottom:0; }
+.op .parametry { grid-template-columns:repeat(4,1fr); }
+.op .parametr b { white-space:nowrap; font-size:clamp(23px,2.5vw,30px); margin-bottom:6px; }
+.op .n-pas { margin-top:26px; }
+html:not([data-galerie="pod"]) .op .n-pas .pas-fotek { padding-left:max(5vw, calc((100vw - 1120px) / 2 + 5vw)); padding-right:5vw; }
+@media (min-width:1300px) { html:not([data-galerie="pod"]) .op .n-pas .pas-fotek { padding-left:calc((100vw - 1120px) / 2 + 20px); } }
+html:not([data-galerie="pod"]) .op .n-pas .pas-fotek img { height:min(52vh,440px); }
+.op .video-karta figcaption strong { font-size:16px; }
+
+/* contact + enquiry in one section */
+.op .n-kontakt-mrizka { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(30px,5vw,72px); align-items:start; }
+.op .n-kontakt h2 { margin-bottom:10px; }
+.op .n-telefon { display:inline-flex; align-items:center; gap:8px; margin:6px 0 26px; padding:8px 14px; border-radius:6px; background:#e8873a; color:#fff;
+  font-size:17px; font-weight:700; text-decoration:none; white-space:nowrap; }   /* same button as in the top bar */
+.op .n-telefon:hover { background:#d9772b; }
+.op .n-udaje { margin:0; } .op .n-udaje div { padding:12px 0; border-top:1px solid var(--op-cara); }
+.op .n-udaje dt { font-size:14px; color:var(--op-text2); } .op .n-udaje dd { margin:0; font-weight:600; }
+.op form.poptavka h3 { margin:0; font-size:22px; scroll-margin-top:110px; }
+.op form.poptavka input, .op form.poptavka textarea { min-width:0; width:100%; }
+
+/* list of services with prices */
+.op .a-list { border-bottom:1px solid var(--op-cara); }
+.op .a-radek { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.7fr) minmax(0,1.05fr); gap:8px 36px; align-items:baseline; padding:20px 0; border-top:1px solid var(--op-cara); }
+.op .a-radek h3 { margin:0; font-size:21px; } .op .a-radek p { margin:0; color:var(--op-text2); max-width:52ch; }
+.op .a-cena { text-align:right; } .op .a-cena b { font-size:18px; color:var(--op-nadpis); } .op .a-cena span { display:block; font-size:14px; color:var(--op-text2); }
+.op .a-hlavni { padding:6px 0 34px; border-top:0; }
+.op .a-hlavni h3 { font-size:clamp(26px,2.8vw,34px); line-height:1.15; } .op .a-hlavni p { font-size:18px; color:var(--op-text); }
+.op .a-hlavni .a-cena b { font-size:clamp(25px,2.7vw,34px); color:var(--op-odkaz); white-space:nowrap; line-height:1.15; }
+
+@media (max-width:900px) {
+  .op .parametry { grid-template-columns:1fr 1fr; gap:12px; } .op .parametr { padding:16px; }
+  .op ol.kroky.n-kroky { grid-template-columns:1fr; gap:14px; }
+  .op .n-kontakt-mrizka { grid-template-columns:1fr; }
+  html:not([data-galerie="pod"]) .op .n-pas .pas-fotek img { height:48vw; max-width:86vw; object-fit:cover; }   /* one row height, no gaps around the portrait photo */
+  .op .a-radek { grid-template-columns:1fr; gap:4px; } .op .a-cena { text-align:left; } .op .a-hlavni p { margin:6px 0; }
+
+}
+
+.op .n-tech span { display:block; font-size:.55em; letter-spacing:0; font-weight:600; color:var(--op-text2); margin-top:8px; }
+
+/* phone handset: dark forest green on the orange button, larger than the old emoji */
+.ikona-tel { width:1.6em; height:1.6em; flex:none; color:#1f2a1c; }
+.op-menu .tel, .hero .btn:has(.ikona-tel) { display:inline-flex; align-items:center; gap:8px; }
+@media (max-width:480px) { .op-menu .tel { padding:5px 9px; } .op-menu .tel .ikona-tel { width:24px; height:24px; } }
+
+/* videos: no play circle; the whole card opens the player, the invisible button keeps it reachable by keyboard */
+.op .video-karta .vk-play, .op .video-karta.hlavni .vk-play { inset:0; width:100%; height:100%; border-radius:0; opacity:0; transform:none; }
+.op .video-karta figcaption, .op .video-karta.hlavni figcaption { right:14px; bottom:14px; }
+.hero .hero-body .btn { vertical-align:middle; }
+.hero .btn .ikona-tel { margin:-3px 0; }                       /* icon must not make the button taller than its neighbour */
+@media (max-width:480px) { .op-menu nav { flex-wrap:nowrap; justify-content:space-between; gap:8px; font-size:min(14.2px,3.6vw); } }
+
+/* language: a small flag button at the right end, opens a list */
+.jazyk { position:relative; flex:none; font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.jazyk .vlajka { width:24px; height:16px; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.22); display:block; flex:none; }
+.jazyk summary { list-style:none; display:flex; align-items:center; gap:7px; padding:9px 7px; border-radius:6px; cursor:pointer; color:#1f2a1c; }
+.jazyk summary::-webkit-details-marker { display:none; }
+.jazyk summary:hover, .jazyk[open] summary { background:rgba(31,42,28,.1); }
+.jazyk :is(summary,button):focus-visible { outline:2px solid #a8460f; outline-offset:1px; }
+.jazyk-sipka { width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); transition:transform .15s; }
+.jazyk[open] .jazyk-sipka { transform:translateY(2px) rotate(225deg); }
+html:not([data-lista-svetla]):not([data-menu="svetla"]) .jazyk summary { color:#fff; }
+.jazyk-seznam { position:absolute; right:0; top:calc(100% + 8px); min-width:160px; padding:6px; background:#f6f5ee; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+.jazyk-seznam button { display:flex; align-items:center; gap:11px; width:100%; min-height:44px; padding:0 10px; border:0; border-radius:5px; background:none; color:#1f2a1c; font:inherit; text-align:left; cursor:pointer; }
+.jazyk-seznam button:hover { background:#e3e4d6; } .jazyk-seznam button.aktivni { font-weight:800; background:#dfe1cf; }
+@media (max-width:900px) { .op-menu .tel { margin-left:auto; } }
+
+/* wide screens: the bar spans the window – logo and menu at the left (in line with the hero logo), phone and language at the right */
+@media (min-width:901px) {
+  .op-menu .owrap { max-width:none; padding:0 5vw; gap:clamp(18px,2.4vw,44px); }
+  .op-menu nav { margin-right:auto; font-size:clamp(15px,1.66vw,19px); }
+  .op-menu .tel { font-size:clamp(16px,1.5vw,18px); }
+}
+@media (max-width:480px) { html[lang="en"] .op-menu nav { font-size:min(13.2px,3.35vw); } }   /* English labels are longer */

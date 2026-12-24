@@ -1,13 +1,13 @@
 // Language switch (Czech / English / Japanese) for the one-page site.
 // Czech is written in the HTML; the other languages replace matching text nodes and attributes
-// in the browser. The choice is remembered; ?lang=en or ?lang=ja in the address opens that language.
+// in the browser. The choice is remembered only when the visitor picks a language; ?lang=en or ?lang=ja in the address opens that language.
 (function () {
   var NBSP = ' ';
   // each entry: Czech text -> [English, Japanese]
   var T = {
     // menu and hero
     '☰ Menu': ['☰ Menu', '☰ メニュー'], 'Služby': ['Services', 'サービス'], 'Ceník': ['Prices', '料金'],
-    'Technické info': ['Technical info', '技術情報'], 'Fotogalerie': ['Gallery', '写真'], 'Videa': ['Videos', '動画'],
+    'Technické info': ['Tech info', '技術情報'], 'Fotogalerie': ['Gallery', '写真'], 'Videa': ['Videos', '動画'],
     'Poptávka': ['Enquiry', 'お問い合わせ'], 'Kontakt': ['Contact', '連絡先'],
     'Nařežeme vaši kulatinu přímo na místě': ['We saw your logs right on site', '丸太をその場で製材します'],
     'Mobilní katr, energetická štěpka a zpracování dřeva. Spolehlivě už od roku 1999.': ['Mobile sawmill, energy wood chips and timber processing. Reliable since 1999.', '移動式製材機、燃料用ウッドチップ、木材加工。1999年からの確かな実績。'],
@@ -117,6 +117,7 @@
     'prohlášení o ochraně osobních údajů': ['privacy policy (in Czech)', '個人情報保護方針（チェコ語）'],
     'Zobrazit na Mapy.cz': ['Show on Mapy.cz', 'Mapy.czで表示'],
     'Pořez kulatiny mobilním katrem, energetická štěpka a zpracování dřeva. Od roku 1999.': ['Log sawing with a mobile sawmill, energy wood chips and timber processing. Since 1999.', '移動式製材機による丸太製材、燃料用ウッドチップ、木材加工。1999年から。'],
+    'Zdeněk Novotný · IČ 45951438 · plátce DPH · zapsán v živnostenském rejstříku ·': ['Zdeněk Novotný · Company ID (IČ) 45951438 · VAT registered · entered in the Czech Trade Register ·', 'Zdeněk Novotný · 事業者番号（IČ）45951438 · 付加価値税（VAT）課税事業者 · チェコ営業登録簿に登録 ·'],
     'Na stránce': ['On this page', 'このページ'],
     'Ochrana osobních údajů (GDPR)': ['Privacy policy (GDPR, in Czech)', '個人情報保護（GDPR・チェコ語）'],
     // image descriptions and button labels
@@ -130,15 +131,40 @@
     'Předchozí fotografie': ['Previous photo', '前の写真'], 'Další fotografie': ['Next photo', '次の写真'],
     'Fotografie – posouvejte do stran': ['Photos – swipe sideways', '写真 – 横にスワイプ'],
     'Fotografie': ['Photo', '写真'], 'Zavřít': ['Close', '閉じる'], 'Předchozí': ['Previous', '前へ'], 'Další': ['Next', '次へ'],
+    // shortened page (services with prices)
+    'Služby a ceny': ['Services & prices', 'サービスと料金'], 'Fotky a videa': ['Photos & videos', '写真と動画'],
+    'Pořez kulatiny': ['Log sawing', '丸太の製材'],
+    'Trámy, krokve, hranoly, fošny, prkna i latě, také z tvrdého dřeva. Odřezky a piliny vám zůstanou na topení či podestýlku.': ['Beams, rafters, square timber, planks, boards and battens, hardwood included. Offcuts and sawdust stay with you for heating or bedding.', '梁、垂木、角材、厚板、板、桟木。広葉樹（硬材）にも対応します。端材やおがくずは燃料や敷料としてお使いいただけます。'],
+    'na opakovaný pořez věrnostní sleva': ['loyalty discount for repeat jobs', 'リピーター割引あり'],
+    'Úklid po těžbě': ['Clean-up after logging', '伐採後の片付け'],
+    'Uklidíme mýtinu a ze zbytků vyrobíme energetickou štěpku O2 pro elektrárny. Štěpku také nakupujeme a prodáváme.': ['We clear the cutting site and turn the residues into O2 energy wood chips for power plants. We also buy and sell wood chips.', '伐採現場を片付け、残材から発電所向けのO2等級燃料用チップを製造します。チップの買取・販売も行っています。'],
+    'Sušení řeziva': ['Timber drying', '製材品の乾燥'], 'Truhlářské řezivo do délky 4 m v kondenzační sušárně.': ['Joinery timber up to 4 m long in a condensation kiln.', '長さ4 mまでの家具・建具用材を凝縮式乾燥機で乾燥します。'],
+    'na dotaz': ['on request', 'お問い合わせください'],
+    'Palivové dřevo': ['Firewood', '薪'], 'Strojní krácení a štípání, u domu i v lese.': ['Machine cutting and splitting, at your house or in the forest.', '機械による玉切りと薪割り。ご自宅でも森でも対応します。'],
+    'Pronájem strojů': ['Machine rental', '機械のレンタル'], 'Zavolejte, co potřebujete a na jak dlouho.': ['Call us with what you need and for how long.', '必要な機械と期間をお電話でお知らせください。'],
+    'Pořez kulatiny mobilním katrem': ['Log sawing with a mobile sawmill', '移動式製材機による丸太製材'],
+    'nejdelší kmen': ['longest log', '丸太の最大長'], 'největší průměr kmene': ['largest log diameter', '丸太の最大直径'],
+    'třífázová přípojka, jistič 20 A typu D nebo jakýkoliv 25 A': ['three-phase supply, 20 A type D breaker or any 25 A breaker', '三相電源、20 AのDタイプブレーカー、または任意の25 Aブレーカー'],
+    'spotřeba elektřiny na 1 m³ kulatiny': ['electricity used per 1 m³ of logs', '丸太1 m³あたりの消費電力量'],
+    'Co připravit, než přijedeme': ['What to prepare before we arrive', 'お伺いする前にご準備いただくもの'],
+    'Rovné místo pro katr s dobrým příjezdem.': ['A level spot for the sawmill with good access.', '製材機を設置できる平らな場所と、車両が入れる通路。'],
+    'Kulatinu složenou tak, aby šla dobře navalit.': ['Logs stacked so they roll on easily.', '製材機に載せやすいように積んだ丸太。'],
+    'Místo na hotové řezivo.': ['A place for the finished timber.', '製材品を置く場所。'], 'Seznam řeziva a rozměrů, které chcete.': ['A list of the timber and sizes you want.', 'ご希望の製材品と寸法のリスト。'],
+    'Domluvme se': ['Let’s arrange it', 'ご相談ください'], 'Pevná linka': ['Landline', '固定電話'], 'E-mail': ['E-mail', 'メール'], 'Adresa': ['Address', '住所'], 'Kam jezdíme': ['Where we go', '対応地域'],
+    'Jaké řezivo potřebujete': ['What timber do you need', '必要な製材品'],
+    'Údaje použijeme jen k vyřízení poptávky, více v': ['We use these details only to handle your enquiry, see our', '入力内容はお問い合わせへの対応にのみ使用します。詳しくは'],
+    'Složená kulatina': ['Stacked logs', '積まれた丸太'], 'Hotové hranoly': ['Finished square timber', '仕上がった角材'], 'Štěpkování do přívěsu': ['Chipping into a trailer', 'トレーラーへのチップ積み込み'],
+    'Vyvážečka v lese': ['A forwarder in the forest', '森の中のフォワーダー'], 'Traktor s drapákem': ['A tractor with a grapple', 'グラップル付きトラクター'],
+    'Štěpkovač za traktorem': ['A chipper behind a tractor', 'トラクターに連結したチッパー'], 'Štěpka s metrem': ['Wood chips with a tape measure', 'ウッドチップと巻尺'], 'Štěpkovač při práci na dvoře': ['The chipper working in a yard', '敷地内で作業中のチッパー'],
     'Předchozí video': ['Previous video', '前の動画'], 'Další video': ['Next video', '次の動画']
   };
   var JAZYKY = { en: 0, ja: 1 };
   var VZORY = [
     [/^(\d+ \/ \d+) · posouvejte do stran$/, function (m) { return [m[1] + ' · swipe sideways', m[1] + ' · 横にスワイプ']; }],
     [/^Fotografie (\d+) z naší práce$/, function (m) { return ['Photo ' + m[1] + ' of our work', '作業写真 ' + m[1]]; }],
-    [/^Přehrát video (.+) se zvukem$/, function (m) {
+    [/^Přehrát video (.+?)(?: se zvukem)?$/, function (m) {
       var n = T[m[1]] || [m[1], m[1]];
-      return ['Play the video “' + n[0] + '” with sound', '動画「' + n[1] + '」を音声付きで再生'];
+      return ['Play the video “' + n[0] + '”', '動画「' + n[1] + '」を再生'];
     }]
   ];
   var TITULKY = ['Mobile sawmill Zdeněk Novotný – log sawing on site', '移動式製材 Zdeněk Novotný – 丸太の出張製材'];
@@ -160,7 +186,7 @@
     return null;
   }
   // the owner's tuning panel, scripts, drawings and the switch itself stay as they are
-  function vynech(el) { return !el || !!el.closest('script,style,#ladeni,svg,.jazyky'); }
+  function vynech(el) { return !el || !!el.closest('script,style,#ladeni,svg,.jazyky,.jazyk'); }
 
   var puvodni = new Map(), puvodniAtr = new Map(), puvodniTitulek = document.title;
   function prelozUzel(n) {
@@ -206,12 +232,19 @@
     document.title = puvodniTitulek;
   }
 
-  var tlacitka = [].slice.call(document.querySelectorAll('.jazyky button'));
-  function nastav(j) {
+  var tlacitka = [].slice.call(document.querySelectorAll('.jazyky button, .jazyk button'));
+  // drop-down with flags: closes after a choice, a click elsewhere or Escape
+  var vyber = document.querySelector('.jazyk');
+  if (vyber) {
+    document.addEventListener('click', function (e) { if (!vyber.contains(e.target)) vyber.open = false; });
+    vyber.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vyber.open) { vyber.open = false; vyber.querySelector('summary').focus(); } });
+  }
+  function nastav(j, ulozit) {
     if (!(j in JAZYKY)) j = 'cs';
-    try { localStorage.setItem('mobilnikatr-jazyk', j); } catch (e) {}
+    if (ulozit) try { localStorage.setItem('mobilnikatr-jazyk', j); } catch (e) {}
     document.documentElement.lang = j;
     tlacitka.forEach(function (b) { var ano = b.dataset.j === j; b.classList.toggle('aktivni', ano); b.setAttribute('aria-pressed', ano); });
+    if (vyber) { vyber.querySelector('summary .vlajka').outerHTML = vyber.querySelector('[data-j="' + j + '"] .vlajka').outerHTML; vyber.open = false; }
     var nove = j === 'cs' ? -1 : JAZYKY[j];
     if (nove === ix) return;
     if (ix >= 0) obnov();
@@ -221,7 +254,7 @@
     document.title = TITULKY[ix];
     hlidac.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
-  tlacitka.forEach(function (b) { b.addEventListener('click', function () { nastav(b.dataset.j); }); });
+  tlacitka.forEach(function (b) { b.addEventListener('click', function () { nastav(b.dataset.j, true); }); });
   var zAdresy = new URLSearchParams(location.search).get('lang');
   var ulozeny = null; try { ulozeny = localStorage.getItem('mobilnikatr-jazyk'); } catch (e) {}
   nastav(zAdresy || ulozeny || 'cs');

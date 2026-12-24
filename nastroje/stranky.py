@@ -4,8 +4,8 @@ OUT = '/Users/borek/mobilnikatr-nahledy/'
 FOTO = 'https://mobilnikatr.cz/images/'
 UVOD = 'nahled-5-velka-3d-pila.html'
 # the site is one scrolling page now: menu items jump to its sections
-MENU = [(UVOD, 'Úvod'), (UVOD + '#sluzby', 'Služby'), (UVOD + '#cenik', 'Ceník'), (UVOD + '#info', 'Technické info'),
-        (UVOD + '#galerie', 'Fotogalerie'), (UVOD + '#poptavka', 'Poptávka'), (UVOD + '#kontakt', 'Kontakt')]
+MENU = [(UVOD, 'Úvod'), (UVOD + '#sluzby', 'Služby a ceny'), (UVOD + '#info', 'Technické info'),
+        (UVOD + '#galerie', 'Fotky a videa'), (UVOD + '#kontakt', 'Kontakt')]
 TEL = '<a href="tel:+420777683851">777 683 851</a>'
 
 
@@ -18,7 +18,7 @@ def stranka(soubor, titulek, mini, h1, perex, foto, obsah, skript=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulek} | Mobilní katr – Zdeněk Novotný</title>
-<link rel="stylesheet" href="styl.css?v=4">
+<link rel="stylesheet" href="styl.css?v=5">
 </head>
 <body>
 <header class="hero">
@@ -50,16 +50,16 @@ def stranka(soubor, titulek, mini, h1, perex, foto, obsah, skript=''):
       <h4>Kontakt</h4>
       Mobil: {TEL}<br>Telefon: <a href="tel:+420569452743">569 452 743</a><br>
       <a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a><br>
-      Čapkova 487, 582 91 Světlá nad Sázavou
+      Dolní 419, 582 91 Světlá nad Sázavou
     </div>
     <div>
       <h4>Stránky</h4>
       <ul style="list-style:none;margin:0;padding:0">{menu_pata}</ul>
     </div>
-    <div class="male">Zdeněk Novotný · IČ 45951438 · <a href="gdpr.html">Ochrana osobních údajů (GDPR)</a></div>
+    <div class="male">Zdeněk Novotný · IČ 45951438 · plátce DPH · zapsán v živnostenském rejstříku · <a href="gdpr.html">Ochrana osobních údajů (GDPR)</a></div>
   </div>
 </footer>
-<script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
+<script type="importmap">{{"imports":{{"three":"./knihovny/three/three.module.min.js","three/addons/":"./knihovny/three/"}}}}</script>
 <script type="module" src="pila3d.js?v=18"></script>
 {skript}
 </body>
@@ -236,10 +236,10 @@ stranka('kontakt.html', 'Kontakt', 'Jsme tu pro vás', 'Kontakt',
     <ul class="seznam">
       <li><b>Podnikatel:</b> Zdeněk Novotný</li>
       <li><b>IČ:</b> 45951438</li>
-      <li><b>Místo podnikání:</b> Čapkova 487, 582 91 Světlá nad Sázavou</li>
+      <li><b>Místo podnikání:</b> Dolní 419, 582 91 Světlá nad Sázavou</li>
       <li><b>GDPR:</b> <a href="gdpr.html">prohlášení o ochraně osobních údajů</a></li>
     </ul>
-    <p style="margin-top:22px"><a class="btn" href="https://mapy.cz/zakladni?source=coor&amp;id=15.40822%2C49.67119&amp;x=15.40822&amp;y=49.67119&amp;z=16" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    <p style="margin-top:22px"><a class="btn" href="https://mapy.com/cs/zakladni?source=addr&amp;id=9990909&amp;x=15.3980521&amp;y=49.6670502&amp;z=17" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
   </div>
   <div>
     <h2>Domluvte si pořez</h2>
@@ -282,12 +282,12 @@ stranka('fotogalerie.html', 'Fotogalerie', 'Z naší práce', 'Fotogalerie',
 
 # ---------------------------------------------------------------- GDPR (rewritten to cover the information required by Art. 13 GDPR)
 stranka('gdpr.html', 'Ochrana osobních údajů', 'GDPR', 'Ochrana osobních údajů',
-        'Jak zacházíme s vašimi osobními údaji. Platné od 20. 12. 2026.', 'foto1.jpg', '''
+        'Jak zacházíme s vašimi osobními údaji. Platné od 24. 12. 2026.', 'foto1.jpg', '''
 <section class="sekce"><div class="wrap"><div class="pravni">
 <p>Vážíme si vaší důvěry. Na této stránce najdete srozumitelně a na jednom místě, jaké osobní údaje zpracováváme, proč, jak dlouho a jaká máte práva. Řídíme se Nařízením Evropského parlamentu a Rady (EU) 2016/679 (obecné nařízení o ochraně osobních údajů, „GDPR“) a zákonem č. 110/2019 Sb., o zpracování osobních údajů.</p>
 
 <h2>1. Kdo je správce</h2>
-<p>Správcem osobních údajů je <b>Zdeněk Novotný</b>, fyzická osoba podnikající, IČ 45951438, se sídlem Čapkova 487, 582 91 Světlá nad Sázavou (dále „my“).</p>
+<p>Správcem osobních údajů je <b>Zdeněk Novotný</b>, fyzická osoba podnikající, IČ 45951438, se sídlem Dolní 419, 582 91 Světlá nad Sázavou, zapsaná v živnostenském rejstříku (dále „my“).</p>
 <p>Ve všech věcech ochrany osobních údajů nás kontaktujte na e-mailu <a href="mailto:novotny@mobilnikatr.cz">novotny@mobilnikatr.cz</a>, na telefonu <a href="tel:+420777683851">777 683 851</a> nebo písemně na adrese sídla. Pověřence pro ochranu osobních údajů jmenovaného nemáme, zákon nám to neukládá.</p>
 
 <h2>2. Jaké údaje zpracováváme, proč a jak dlouho</h2>
@@ -304,7 +304,7 @@ stranka('gdpr.html', 'Ochrana osobních údajů', 'GDPR', 'Ochrana osobních úd
 
 <h2>3. Cookies a podobné technologie</h2>
 <p>Web <b>nepoužívá cookies</b> ani analytické a reklamní nástroje (například Google Analytics nebo Facebook Pixel). Proto po vás nežádáme souhlas s cookies.</p>
-<p>Pro zobrazení 3D animace pily web načítá volně dostupnou programovou knihovnu ze sítě <b>jsDelivr</b> (cdn.jsdelivr.net). Váš prohlížeč přitom tomuto poskytovateli sdělí svou IP adresu, stejně jako při načtení jakékoli jiné webové stránky. Servery této sítě mohou být umístěny i mimo Evropskou unii. Děje se tak na základě našeho oprávněného zájmu na rychlém a spolehlivém zobrazení webu.</p>
+<p>Když si na webu sami zvolíte jazyk, uloží se tato volba do úložiště vašeho prohlížeče (localStorage), abyste ji nemuseli zadávat při každé návštěvě. Zůstává jen ve vašem zařízení, nám ani nikomu jinému se neodesílá a kdykoli ji smažete vymazáním dat webu v prohlížeči. Bez vaší volby se neukládá nic.</p>
 <p>Odkaz „Zobrazit na Mapy.cz“ vede na web společnosti Seznam.cz. Ta zpracovává údaje podle vlastních zásad, teprve když odkaz otevřete.</p>
 
 <h2>4. Komu údaje předáváme</h2>
@@ -327,14 +327,14 @@ stranka('gdpr.html', 'Ochrana osobních údajů', 'GDPR', 'Ochrana osobních úd
 <li><b>právo na výmaz</b> – pokud údaje už nepotřebujeme nebo je zpracováváme neoprávněně (čl. 17 GDPR),</li>
 <li><b>právo na omezení zpracování</b> – například po dobu, než ověříme přesnost údajů (čl. 18 GDPR),</li>
 <li><b>právo na přenositelnost</b> údajů, které jste nám poskytl(a) pro uzavření smlouvy, v běžném strojově čitelném formátu (čl. 20 GDPR),</li>
-<li><b>právo vznést námitku</b> proti zpracování založenému na našem oprávněném zájmu (čl. 21 GDPR); pak údaje dále nezpracováváme, ledaže prokážeme závažné oprávněné důvody,</li>
 <li><b>právo podat stížnost</b> u dozorového úřadu: Úřad pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>.</li>
 </ul>
+<div class="namitka"><h3>Právo vznést námitku</h3><p>Údaje, které zpracováváme na základě <b>oprávněného zájmu</b> (reklamace a ochrana nároků, provoz a zabezpečení webu), můžete kdykoli napadnout námitkou podle čl. 21 GDPR. Stačí nám napsat nebo zavolat. Údaje pak pro tento účel přestaneme zpracovávat, ledaže prokážeme závažné oprávněné důvody nebo je potřebujeme pro právní nároky.</p></div>
 <p>Svá práva můžete uplatnit e-mailem, telefonicky nebo písemně na kontaktech uvedených v bodě 1. Odpovíme bez zbytečného odkladu, nejpozději do jednoho měsíce. Vyřízení je zdarma. Abychom údaje nevydali někomu jinému, můžeme vás požádat o ověření totožnosti.</p>
 
 <h2>7. Změny těchto zásad</h2>
 <p>Zásady můžeme upravit, například když změníme způsob zpracování nebo poskytovatele služeb. Aktuální znění najdete vždy na této stránce.</p>
-<p><b>Tyto zásady platí od 20. 12. 2026.</b></p>
+<p><b>Tyto zásady platí od 24. 12. 2026.</b></p>
 </div></div></section>''')
 
 print('ok')

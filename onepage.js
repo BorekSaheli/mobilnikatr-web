@@ -27,8 +27,9 @@
   var VLASTNI = ['--op-bg1','--op-bg2','--op-karta','--op-text','--op-text2','--op-nadpis','--op-cara','--op-pole','--op-dlazdice','--op-odkaz','--op-stin'];
   function hexRgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
-  window.nastavVlastniBarvu = function (hex) {
-    localStorage.setItem('mobilnikatr-tema-barva', hex);
+  // saved only when changed in the tuning panel: an ordinary visit stores nothing
+  window.nastavVlastniBarvu = function (hex, neukladat) {
+    if (!neukladat) localStorage.setItem('mobilnikatr-tema-barva', hex);
     var c = hexRgb(hex), W = [255, 255, 255], K = [0, 0, 0];
     // pick light or dark letters by real contrast (WCAG relative luminance)
     var lin = function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
@@ -46,7 +47,7 @@
     if (t === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#c8cab1');
     else VLASTNI.forEach(function (k) { document.documentElement.style.removeProperty(k); });
   };
-  if (document.documentElement.dataset.tema === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#c8cab1');
+  if (document.documentElement.dataset.tema === 'vlastni') window.nastavVlastniBarvu(localStorage.getItem('mobilnikatr-tema-barva') || '#c8cab1', true);
   window.nastavGalerii = function (g) {
     document.documentElement.dataset.galerie = g;
     localStorage.setItem('mobilnikatr-galerie', g);
@@ -140,7 +141,7 @@
   });
 })();
 
-// ---- videos: clips play muted while on screen, click opens a full-screen player with sound ----
+// ---- videos: clips play muted while on screen, click opens a full-screen player, silent until the visitor turns the sound on ----
 (function () {
   var karty = [].slice.call(document.querySelectorAll('.video-karta'));
   var okno = document.getElementById('video-okno');
@@ -158,7 +159,7 @@
     i = (n + karty.length) % karty.length;
     var k = karty[i], src = k.querySelector('source').getAttribute('src');
     ov.poster = k.querySelector('video').getAttribute('poster');
-    ov.src = src; ov.muted = false;
+    ov.src = src;
     po.innerHTML = '';
     var b = document.createElement('strong'); b.textContent = k.querySelector('figcaption strong').textContent; po.appendChild(b);
     var s = document.createElement('span'); s.textContent = (i + 1) + ' / ' + karty.length; po.appendChild(s);
@@ -171,7 +172,7 @@
     if (!klid) karty.forEach(function (k) { var r = k.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hraj(k.querySelector('video'), true); });
     var t = karty[i].querySelector('.vk-play'); if (t) t.focus({ preventScroll: true });
   };
-  karty.forEach(function (k, n) { k.addEventListener('click', function () { ukaz(n); }); });
+  karty.forEach(function (k, n) { k.addEventListener('click', function () { ov.muted = true; ov.volume = .5; ukaz(n); }); });   // always opens silent; next / previous keep the visitor's choice
   okno.querySelector('.zavrit').onclick = function (e) { e.stopPropagation(); zavri(); };
   okno.querySelector('.predchozi').onclick = function (e) { e.stopPropagation(); ukaz(i - 1); };
   okno.querySelector('.dalsi').onclick = function (e) { e.stopPropagation(); ukaz(i + 1); };

@@ -156,3 +156,7 @@ form.poptavka .souhlas-info { font-size:14px; color:#6b6f68; margin:0; }
   .pravni td { border:0; padding:6px 0; }
   .pravni td::before { content:attr(data-l); display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#8a8f86; font-weight:700; }
 }
+
+/* right to object: shown apart from the other rights (GDPR art. 21/4) */
+.pravni .namitka { margin:24px 0; padding:18px 22px; background:#eef3e8; border-radius:8px; }
+.pravni .namitka h3 { margin:0 0 6px; font-size:19px; } .pravni .namitka p { margin:0; }
