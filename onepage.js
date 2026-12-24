@@ -128,16 +128,26 @@
     });
   }
 
-  // ---- enquiry form: preview only, nothing is sent yet (needs a server-side handler) ----
+  // ---- enquiry form: sends through odeslat.php on the real site (data-odesila); the preview only says so ----
   var f = document.getElementById('poptavka-formular');
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
     var h = document.getElementById('hlaska');
     if (f.web.value) return;                                   // honeypot filled = bot
-    h.textContent = (!f.jmeno.value.trim() || !f.telefon.value.trim())
-      ? 'Vyplňte prosím jméno a telefon.'
-      : 'Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.';
-    h.classList.add('videt');
+    var rekni = function (t) { h.textContent = t; h.classList.add('videt'); };
+    if (!f.jmeno.value.trim() || !f.telefon.value.trim()) {
+      rekni('Vyplňte prosím jméno a telefon.');
+      (f.jmeno.value.trim() ? f.telefon : f.jmeno).focus();
+      return;
+    }
+    if (!('odesila' in f.dataset)) { rekni('Toto je náhled webu – formulář zatím nic neodesílá. Zavolejte prosím na 777 683 851.'); return; }
+    var tl = f.querySelector('button[type="submit"]');
+    tl.disabled = true; rekni('Odesíláme…');
+    fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (o) { if (!o.ok) throw 0; f.reset(); rekni('Děkujeme, poptávka je odeslaná. Ozveme se vám na uvedené telefonní číslo.'); })
+      .catch(function () { rekni('Poptávku se nepodařilo odeslat. Zavolejte prosím na 777 683 851.'); })
+      .then(function () { tl.disabled = false; });
   });
 })();
 

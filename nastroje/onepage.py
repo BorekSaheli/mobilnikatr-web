@@ -105,7 +105,7 @@ SEKCE = f'''<section class="sekce" id="sluzby"><div class="owrap">
   <div class="a-list" id="cenik">
     <div class="a-radek a-hlavni"><h3>Pořez kulatiny</h3>
       <p>Trámy, krokve, hranoly, fošny, prkna i latě, také z tvrdého dřeva. Odřezky a piliny vám zůstanou na topení či podestýlku.</p>
-      <div class="a-cena"><b>od 1&nbsp;100 Kč/m³</b><span>na opakovaný pořez věrnostní sleva</span></div></div>
+      <div class="a-cena"><b>od 1&nbsp;100 Kč/m³</b><span class="a-dph">bez DPH</span><span>na opakovaný pořez věrnostní sleva</span></div></div>
     <div class="a-radek"><h3>Úklid po těžbě</h3>
       <p>Uklidíme mýtinu a ze zbytků vyrobíme energetickou štěpku O2 pro elektrárny. Štěpku také nakupujeme a prodáváme.</p>
       <div class="a-cena"><b>za těžební zbytky</b></div></div>

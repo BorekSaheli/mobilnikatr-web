@@ -132,6 +132,10 @@
     'Fotografie – posouvejte do stran': ['Photos – swipe sideways', '写真 – 横にスワイプ'],
     'Fotografie': ['Photo', '写真'], 'Zavřít': ['Close', '閉じる'], 'Předchozí': ['Previous', '前へ'], 'Další': ['Next', '次へ'],
     // shortened page (services with prices)
+    'bez DPH': ['excl. VAT', '税別'],
+    'Odesíláme…': ['Sending…', '送信中…'],
+    'Děkujeme, poptávka je odeslaná. Ozveme se vám na uvedené telefonní číslo.': ['Thank you, your enquiry has been sent. We will call you back.', 'お問い合わせを送信しました。ご記載の電話番号にご連絡します。'],
+    'Poptávku se nepodařilo odeslat. Zavolejte prosím na 777 683 851.': ['The enquiry could not be sent. Please call +420 777 683 851.', '送信できませんでした。+420 777 683 851までお電話ください。'],
     'Služby a ceny': ['Services & prices', 'サービスと料金'], 'Fotky a videa': ['Photos & videos', '写真と動画'],
     'Pořez kulatiny': ['Log sawing', '丸太の製材'],
     'Trámy, krokve, hranoly, fošny, prkna i latě, také z tvrdého dřeva. Odřezky a piliny vám zůstanou na topení či podestýlku.': ['Beams, rafters, square timber, planks, boards and battens, hardwood included. Offcuts and sawdust stay with you for heating or bedding.', '梁、垂木、角材、厚板、板、桟木。広葉樹（硬材）にも対応します。端材やおがくずは燃料や敷料としてお使いいただけます。'],

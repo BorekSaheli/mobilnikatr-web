@@ -393,7 +393,7 @@ html:not([data-galerie="pod"]) .op .n-pas .pas-fotek img { height:min(52vh,440px
 .op .video-karta figcaption, .op .video-karta.hlavni figcaption { right:14px; bottom:14px; }
 .hero .hero-body .btn { vertical-align:middle; }
 .hero .btn .ikona-tel { margin:-3px 0; }                       /* icon must not make the button taller than its neighbour */
-@media (max-width:480px) { .op-menu nav { flex-wrap:nowrap; justify-content:space-between; gap:8px; font-size:min(14.2px,3.6vw); } }
+@media (max-width:480px) { .op-menu nav { flex-wrap:nowrap; justify-content:space-between; gap:8px; font-size:min(13.8px,3.5vw); } }
 
 /* language: a small flag button at the right end, opens a list */
 .jazyk { position:relative; flex:none; font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
@@ -413,7 +413,8 @@ html:not([data-lista-svetla]):not([data-menu="svetla"]) .jazyk summary { color:#
 /* wide screens: the bar spans the window – logo and menu at the left (in line with the hero logo), phone and language at the right */
 @media (min-width:901px) {
   .op-menu .owrap { max-width:none; padding:0 5vw; gap:clamp(18px,2.4vw,44px); }
-  .op-menu nav { margin-right:auto; font-size:clamp(15px,1.66vw,19px); }
-  .op-menu .tel { font-size:clamp(16px,1.5vw,18px); }
+  .op-menu nav { margin-right:auto; font-size:clamp(14.5px,1.55vw,18px); }
+  .op-menu .tel { font-size:clamp(16px,1.45vw,17px); }
 }
 @media (max-width:480px) { html[lang="en"] .op-menu nav { font-size:min(13.2px,3.35vw); } }   /* English labels are longer */
+.op .a-cena .a-dph { font-size:16px; font-weight:700; color:var(--op-nadpis); }
